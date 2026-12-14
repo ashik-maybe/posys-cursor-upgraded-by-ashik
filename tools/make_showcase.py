@@ -147,7 +147,7 @@ def make_grid(theme, theme_dir, cells=None):
 def make_meme_grids():
     """Opt-in 'wrong finger' novelty previews: meme-<edition>.png."""
     meme_root = ROOT / "sources" / "extras" / "meme"
-    for edition in ("original", "improved"):
+    for edition in ("original", "improved", "upgraded"):
         base = meme_root / edition
         if not base.is_dir():
             continue
@@ -161,6 +161,17 @@ def make_meme_grids():
                 cells.append((f"{role_dir.name}: {label}", load_role_image(p)))
         if not cells:
             continue
+        # individual per-variant thumbs for README replacement tables
+        thumb_dir = OUT_DIR / "meme"
+        thumb_dir.mkdir(parents=True, exist_ok=True)
+        for label, frame in cells:
+            role = label.split(":")[0].strip()
+            tile = Image.new("RGB", (160, 160), CELL_BG)
+            thumb = frame.convert("RGBA").copy()
+            thumb.thumbnail((140, 140), Image.LANCZOS)
+            bg = Image.new("RGBA", (160, 160), CELL_BG + (255,))
+            bg.alpha_composite(thumb, ((160 - thumb.width) // 2, (160 - thumb.height) // 2))
+            bg.convert("RGB").save(thumb_dir / f"{edition}-{label.replace(': ', '-').replace('/', '-')}.png")
         image = make_grid(f"meme-{edition} (opt-in)", base, cells=cells)
         out_path = OUT_DIR / f"meme-{edition}.png"
         image.save(out_path)
