@@ -46,9 +46,8 @@ MERGE.md CHANGELOG.md LICENSE README.md
 ## Commands
 
 ```sh
-pip install Pillow                      # or venv; container has it
-python3 tools/build.py                  # ~7 min full -> dist/ (44 archives)
-python3 tools/verify.py                 # MUST print VERIFY OK
+uv run --with pillow python tools/build.py    # ~7 min full -> dist/ (44 archives)
+uv run --with pillow python tools/verify.py   # MUST print VERIFY OK
 podman build -f Containerfile -t posys-cursors .
 python3 tools/make_showcase.py          # regen preview grids
 shellcheck -S warning tools/install.sh  # must be clean
