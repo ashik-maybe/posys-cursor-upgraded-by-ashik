@@ -95,8 +95,9 @@ def _replace_scheme_strings(inf_bytes, scheme_name=None, cur_dir=None):
     return txt.encode("cp1252")
 
 
-def improved_inf(slug, names, universal=False):
-    scheme = WN.IMPROVED_SCHEMES[slug]
+def improved_inf(slug, names, universal=False, schemes=None):
+    schemes = schemes or WN.IMPROVED_SCHEMES
+    scheme = schemes[slug]
     scheme_name = scheme["SCHEME_NAME"] + (" (Universal DPI)" if universal else "")
     cur_dir = scheme["CUR_DIR"] + (" (Universal DPI)" if universal else "")
     if slug == "strokeless":
@@ -140,7 +141,7 @@ def improved_inf(slug, names, universal=False):
     txt = (
         f"; {scheme_name}\r\n"
         "; Improved lineage by wrinkdater, rebased on upstream Posy v1.5\r\n"
-        "; https://github.com/ashik-maybe/Posys-Cursors-Improved-by-wrinkdater\r\n\r\n"
+        "; https://github.com/ashik-maybe/posys-cursor-upgraded-by-ash\r\n\r\n"
         '[Version]\r\nsignature="$CHICAGO$"\r\n'
         f"{scheme_name}\r\n\r\n"
         "[DefaultInstall]\r\nCopyFiles = Scheme.Cur, Scheme.Txt\r\nAddReg    = Scheme.Reg,Wreg\r\n\r\n"
@@ -180,7 +181,7 @@ def info_text(edition, flavor_name, slug):
 
 def assemble_theme(edition, slug, flavor_name, universal):
     src_dir = ROOT / "sources" / edition / slug
-    names = (WN.ORIGINAL_NAMES if edition == "original" else WN.IMPROVED_NAMES)[slug]
+    names = (WN.ORIGINAL_NAMES if edition == "original" else WN.UPGRADED_NAMES if edition == "upgraded" else WN.IMPROVED_NAMES)[slug]
     files = {}
     for role, fname in sorted(names.items()):
         src = None
@@ -209,11 +210,12 @@ def assemble_theme(edition, slug, flavor_name, universal):
             new_cur = (m2.group(1) + " (Universal DPI)") if m2 else None
             inf = _replace_scheme_strings(inf, new_scheme, new_cur)
     else:
-        scheme = WN.IMPROVED_SCHEMES[slug]
+        schemes = WN.UPGRADED_SCHEMES if edition == "upgraded" else WN.IMPROVED_SCHEMES
+        scheme = schemes[slug]
         folder = scheme["CUR_DIR"].split("\\")[-1]
         if universal:
             folder = folder + " (Universal DPI)"
-        inf = improved_inf(slug, names, universal=universal)
+        inf = improved_inf(slug, names, universal=universal, schemes=schemes)
     files["_install.inf"] = inf
     files["_info and instructions.txt"] = info_text(edition, flavor_name, slug)
     return folder, files

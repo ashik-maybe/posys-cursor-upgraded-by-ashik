@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/showcase/banner.png — the README hero banner.
 
-Title 'Posy's Cursor / Improved by ash' over a dark backdrop, with a
+Title 'Posy's Cursor / Upgraded by ash' over a dark backdrop, with a
 tile row of signature cursors (pointer/hand/hourglass) from several
 Improved themes. Font: Liberation Sans (system), bold for the title.
 """
@@ -47,10 +47,10 @@ def main():
     sub = ImageFont.truetype(SUB_FONT, 34)
     x = 80
     draw.text((x, 70), "Posy's Cursor", font=title1, fill=(245, 247, 250, 255))
-    draw.text((x, 195), "Improved by ash", font=title2, fill=ACCENT + (255,))
+    draw.text((x, 195), "Upgraded by ash", font=title2, fill=ACCENT + (255,))
     draw.text(
         (x, 318),
-        "Original by Posy  ·  Improved lineage by wrinkdater  ·  Universal DPI ladder",
+        "Original by Posy  ·  Improved by wrinkdater  ·  Upgraded by ash",
         font=sub,
         fill=(188, 198, 210, 255),
     )
@@ -72,9 +72,9 @@ def main():
     start_x = (W - total_w) // 2
     y = H - tile - 32
     for i, (theme, role) in enumerate(tiles):
-        p = ROOT / "sources" / "improved" / theme / f"{role}.cur"
+        p = ROOT / "sources" / "upgraded" / theme / f"{role}.cur"
         if not p.exists():
-            p = ROOT / "sources" / "improved" / theme / f"{role}.ani"
+            p = ROOT / "sources" / "upgraded" / theme / f"{role}.ani"
         tx = start_x + i * (tile + gap)
         draw.rounded_rectangle(
             [tx, y, tx + tile, y + tile], radius=18, fill=(255, 255, 255, 255)

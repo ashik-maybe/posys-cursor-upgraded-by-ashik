@@ -96,7 +96,7 @@ FLAVORS = {
         src="original",
         version="v1.5.0",
         ladder=True,
-        bucket_ok=False,
+        bucket_ok=True,
         display="Posy's Cursor Original Universal",
         themes=[
             "default",
@@ -106,6 +106,9 @@ FLAVORS = {
             "strokeless",
             "default-left",
             "black-point-outside",
+            "default-125-175",
+            "black-125-175",
+            "black-point-outside-125-175",
         ],
     ),
     "improved": dict(
@@ -132,7 +135,7 @@ FLAVORS = {
         src="improved",
         version="v2.0.0",
         ladder=True,
-        bucket_ok=False,
+        bucket_ok=True,
         display="Posy's Cursor Improved by wrinkdater Universal",
         themes=[
             "default",
@@ -143,6 +146,49 @@ FLAVORS = {
             "default-left",
             "black-point-outside",
             "mono-black-point-outside",
+            "default-125-175",
+            "black-125-175",
+            "black-point-outside-125-175",
+        ],
+    ),
+    "upgraded": dict(
+        src="upgraded",
+        version="v2.1.0",
+        ladder=False,
+        bucket_ok=True,
+        display="Posy's Cursor Upgraded by ash",
+        themes=[
+            "default",
+            "black",
+            "mono",
+            "mono-black",
+            "strokeless",
+            "default-left",
+            "black-point-outside",
+            "mono-black-point-outside",
+            "default-125-175",
+            "black-125-175",
+            "black-point-outside-125-175",
+        ],
+    ),
+    "upgraded-universal": dict(
+        src="upgraded",
+        version="v2.1.0",
+        ladder=True,
+        bucket_ok=True,
+        display="Posy's Cursor Upgraded by ash Universal",
+        themes=[
+            "default",
+            "black",
+            "mono",
+            "mono-black",
+            "strokeless",
+            "default-left",
+            "black-point-outside",
+            "mono-black-point-outside",
+            "default-125-175",
+            "black-125-175",
+            "black-point-outside-125-175",
         ],
     ),
 }
@@ -375,10 +421,12 @@ def main():
                 add_theme_to_tar(tf, "", dir_name, files, links, idx)
             built.append(arc)
     # extras packs (one per edition)
-    for edition, version in (("original", "v1.5.0"), ("improved", "v2.0.0")):
-        if edition == "original" and "original" not in wanted:
-            continue
-        if edition == "improved" and "improved" not in wanted:
+    for edition, version in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
+        if edition not in wanted:
             continue
         arc = out / f"posys-{edition}-extras-linux-{version}.tar.xz"
         with tarfile.open(arc, "w:xz") as tf:
@@ -386,10 +434,12 @@ def main():
         built.append(arc)
         print("built", arc.name)
     # meme packs: opt-in wrong-finger novelties, kept out of the main extras
-    for edition, version in (("original", "v1.5.0"), ("improved", "v2.0.0")):
-        if edition == "original" and "original" not in wanted:
-            continue
-        if edition == "improved" and "improved" not in wanted:
+    for edition, version in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
+        if edition not in wanted:
             continue
         arc = out / f"posys-{edition}-meme-extras-linux-{version}.tar.xz"
         note = (

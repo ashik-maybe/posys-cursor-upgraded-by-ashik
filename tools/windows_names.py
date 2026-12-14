@@ -8,3 +8,17 @@ IMPROVED_NAMES = {'default': {'alt': 'Posy alt.cur', 'working': 'Posy background
 ORIGINAL_FOLDERS = {'default': "Posy's Cursor", 'black': "Posy's Cursor Black", 'mono': "Posy's Cursor Mono", 'mono-black': "Posy's Cursor Mono Black", 'strokeless': "Posy's Cursor Strokeless", 'default-125-175': "Posy's Cursor for 125 and 175 percent", 'black-125-175': "Posy's Cursor Black for 125 and 175 percent", 'black-point-outside': "Posy's Cursor Black Point Outside", 'black-point-outside-125-175': "Posy's Cursor Black Point Outside for 125 and 175 percent", 'default-left': "Posy's Cursor Left by Neil Munck"}
 
 IMPROVED_SCHEMES = {'strokeless': {'CUR_DIR': 'Cursors\\Posys Cursor Strokeless Improved', 'SCHEME_NAME': "Posy's Cursor Strokeless Improved"}, 'black-point-outside-125-175': {'CUR_DIR': 'Cursors\\Posys Black Point Outside for 125&175% Improved by wrinkdater', 'SCHEME_NAME': "Posy's Black Point Outside for 125&175% Improved by wrinkdater"}, 'default': {'CUR_DIR': 'Cursors\\Posys Default Improved by wrinkdater', 'SCHEME_NAME': "Posy's Default Improved by wrinkdater"}, 'black': {'CUR_DIR': 'Cursors\\Posys Black Improved by wrinkdater', 'SCHEME_NAME': "Posy's Black Improved by wrinkdater"}, 'mono': {'CUR_DIR': 'Cursors\\Posys Mono Improved by wrinkdater', 'SCHEME_NAME': "Posy's Mono Improved by wrinkdater"}, 'mono-black': {'CUR_DIR': 'Cursors\\Posys Mono Black Improved by wrinkdater', 'SCHEME_NAME': "Posy's Mono Black Improved by wrinkdater"}, 'default-125-175': {'CUR_DIR': 'Cursors\\Posys Default for 125&175% Improved by wrinkdater', 'SCHEME_NAME': "Posy's Default for 125&175% Improved by wrinkdater"}, 'black-125-175': {'CUR_DIR': 'Cursors\\Posys Black for 125&175% Improved by wrinkdater', 'SCHEME_NAME': "Posy's Black for 125&175% Improved by wrinkdater"}, 'default-left': {'CUR_DIR': 'Cursors\\Posys Left Improved by wrinkdater', 'SCHEME_NAME': "Posy's Left Improved by wrinkdater"}, 'black-point-outside': {'CUR_DIR': 'Cursors\\Posys Black Point Outside Improved by wrinkdater', 'SCHEME_NAME': "Posy's Black Point Outside Improved by wrinkdater"}, 'mono-black-point-outside': {'CUR_DIR': 'Cursors\\Posys Mono Black Point Outside Improved by wrinkdater', 'SCHEME_NAME': "Posy's Mono Black Point Outside Improved by wrinkdater"}}
+
+
+def _upgraded_schemes():
+    out = {}
+    for slug, sch in IMPROVED_SCHEMES.items():
+        out[slug] = dict(
+            CUR_DIR=sch["CUR_DIR"].replace("Improved by wrinkdater", "Upgraded by ash"),
+            SCHEME_NAME=sch["SCHEME_NAME"].replace("Improved by wrinkdater", "Upgraded by ash").replace("Strokeless Improved", "Strokeless Upgraded by ash"),
+        )
+    return out
+
+
+UPGRADED_NAMES = IMPROVED_NAMES  # same wrinkdater filenames; ash edition reuses them
+UPGRADED_SCHEMES = _upgraded_schemes()
