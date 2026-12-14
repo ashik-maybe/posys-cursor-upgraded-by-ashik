@@ -305,18 +305,15 @@ def build_windows(out_dir, flavors=None):
             zf.writestr("Extras/_manual install info.txt", MANUAL_INFO)
         built.append(arc)
         print("built", arc.name)
-    marc = out / "posys-meme-extras-windows-v2.1.0.zip"
-    with zipfile.ZipFile(marc, "w", zipfile.ZIP_DEFLATED) as zf:
-        seen = set()
-        for _ed in ("upgraded", "improved", "original"):
-            for arcname, data in extras_files(ROOT / "sources" / "extras" / "meme" / _ed):
-                if arcname in seen:
-                    continue
-                seen.add(arcname)
+        marc = out / f"posys-{edition}-meme-extras-windows-{version}.zip"
+        with zipfile.ZipFile(marc, "w", zipfile.ZIP_DEFLATED) as zf:
+            for arcname, data in extras_files(
+                ROOT / "sources" / "extras" / "meme" / edition
+            ):
                 zf.writestr(arcname, data)
-        zf.writestr("Extras/_manual install info.txt", MANUAL_INFO)
-    built.append(marc)
-    print("built", marc.name)
+            zf.writestr("Extras/_manual install info.txt", MANUAL_INFO)
+        built.append(marc)
+        print("built", marc.name)
     print(f"windows archives: {len(built)}")
     return built
 

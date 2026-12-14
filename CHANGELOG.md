@@ -7,7 +7,7 @@
 - **Universal DPI ladder expanded**: Universal flavors in all editions now
   include the 125&175% bucket themes, so a single Universal package covers
   fractional scaling sets alongside the full ladder.
-- Release packaging expanded to 148 archives (76 Linux, 76 Windows) across
+- Release packaging expanded to 152 archives (76 Linux, 76 Windows) across
   Original, Improved, and Upgraded (Legacy and Universal), including extras
   and meme packs for each edition. Single release tag **v2.1.0**.
 
