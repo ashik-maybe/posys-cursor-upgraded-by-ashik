@@ -64,10 +64,14 @@ def main():
         ("mono", "pointer"),
         ("mono-black", "pointer"),
         ("strokeless", "pointer"),
+        ("strokeless", "pin"),
         ("default-left", "pointer"),
+        ("black", "hand"),
+        ("default", "person"),
+        ("mono-black-point-outside", "pointer"),
     ]
-    tile = 150
-    gap = 24
+    tile = 118
+    gap = 16
     total_w = len(tiles) * tile + (len(tiles) - 1) * gap
     start_x = (W - total_w) // 2
     y = H - tile - 32

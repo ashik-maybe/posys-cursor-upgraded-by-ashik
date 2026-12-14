@@ -112,7 +112,7 @@ in Mouse Pointer settings, then delete the theme folder from
 
 - Original design & artwork: **Posy (Michiel de Boer)** — [michieldb.nl/other/cursors](http://www.michieldb.nl/other/cursors/)
 - Improved lineage: **wrinkdater** — hotspots, pin/person roles, recolors, extras ([`MERGE.md`](MERGE.md))
-- Upgraded additions: **ash** — Left beam/precise updates, derived Strokeless pin/person + left-handed meme variants
+- Upgraded additions: **ashik** — Left beam/precise updates, derived Strokeless pin/person + left-handed meme variants
 - Left-handed theme: **Neil Munck** · Unintrusive beam: **Jens-3302**
 
 License: **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.en)**
