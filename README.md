@@ -17,28 +17,28 @@ Upgraded (ash, built on Improved).
 Complete preview grids for every Improved theme are in
 [`docs/showcase/generated/`](docs/showcase/generated/):
 
-| Theme | Preview |
-|---|---|
-| Default | ![Default](docs/showcase/generated/default.png) |
-| Black | ![Black](docs/showcase/generated/black.png) |
-| Mono | ![Mono](docs/showcase/generated/mono.png) |
-| Mono Black | ![Mono Black](docs/showcase/generated/mono-black.png) |
-| Strokeless | ![Strokeless](docs/showcase/generated/strokeless.png) |
-| Default Left | ![Default Left](docs/showcase/generated/default-left.png) |
-| Black Point Outside | ![Black Point Outside](docs/showcase/generated/black-point-outside.png) |
-| Mono Black Point Outside | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
+| Theme | Preview | Download |
+|---|---|---|
+| Default | [![Default](docs/showcase/generated/default.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-default-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-v2.0.0.zip) |
+| Black | [![Black](docs/showcase/generated/black.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-black-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-v2.0.0.zip) |
+| Mono | [![Mono](docs/showcase/generated/mono.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-v2.0.0.zip) |
+| Mono Black | [![Mono Black](docs/showcase/generated/mono-black.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-v2.0.0.zip) |
+| Strokeless | [![Strokeless](docs/showcase/generated/strokeless.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-strokeless-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-strokeless-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-strokeless-v2.0.0.zip) |
+| Default Left | [![Default Left](docs/showcase/generated/default-left.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-default-left-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-left-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-left-v2.0.0.zip) |
+| Black Point Outside | [![Black Point Outside](docs/showcase/generated/black-point-outside.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-black-point-outside-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-point-outside-v2.0.0.zip) |
+| Mono Black Point Outside | [![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png)](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-point-outside-v2.0.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-point-outside-v2.0.0.zip) |
 
 ### Original Universal
 
-| Theme | Preview |
-|---|---|
-| Default | ![Default](docs/showcase/generated/original-default.png) |
-| Black | ![Black](docs/showcase/generated/original-black.png) |
-| Mono | ![Mono](docs/showcase/generated/original-mono.png) |
-| Mono Black | ![Mono Black](docs/showcase/generated/original-mono-black.png) |
-| Strokeless | ![Strokeless](docs/showcase/generated/original-strokeless.png) |
-| Default Left | ![Default Left](docs/showcase/generated/original-default-left.png) |
-| Black Point Outside | ![Black Point Outside](docs/showcase/generated/original-black-point-outside.png) |
+| Theme | Preview | Download |
+|---|---|---|
+| Default | [![Default](docs/showcase/generated/original-default.png)](../../releases/download/v2.1.0/posys-original-universal-linux-default-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-v1.5.0.zip) |
+| Black | [![Black](docs/showcase/generated/original-black.png)](../../releases/download/v2.1.0/posys-original-universal-linux-black-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-v1.5.0.zip) |
+| Mono | [![Mono](docs/showcase/generated/original-mono.png)](../../releases/download/v2.1.0/posys-original-universal-linux-mono-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-v1.5.0.zip) |
+| Mono Black | [![Mono Black](docs/showcase/generated/original-mono-black.png)](../../releases/download/v2.1.0/posys-original-universal-linux-mono-black-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-black-v1.5.0.zip) |
+| Strokeless | [![Strokeless](docs/showcase/generated/original-strokeless.png)](../../releases/download/v2.1.0/posys-original-universal-linux-strokeless-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-strokeless-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-strokeless-v1.5.0.zip) |
+| Default Left | [![Default Left](docs/showcase/generated/original-default-left.png)](../../releases/download/v2.1.0/posys-original-universal-linux-default-left-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-left-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-left-v1.5.0.zip) |
+| Black Point Outside | [![Black Point Outside](docs/showcase/generated/original-black-point-outside.png)](../../releases/download/v2.1.0/posys-original-universal-linux-black-point-outside-v1.5.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-point-outside-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-point-outside-v1.5.0.zip) |
 
 ### Upgraded (by ash)
 
@@ -47,12 +47,12 @@ Same previews for the Upgraded edition — note the completed **Strokeless**
 current beam/precise designs. All 11 themes:
 [`docs/showcase/generated/`](docs/showcase/generated/).
 
-| Theme | Preview |
-|---|---|
-| Default | ![Upgraded Default](docs/showcase/generated/upgraded-default.png) |
-| Black | ![Upgraded Black](docs/showcase/generated/upgraded-black.png) |
-| Strokeless | ![Upgraded Strokeless](docs/showcase/generated/upgraded-strokeless.png) |
-| Default Left | ![Upgraded Default Left](docs/showcase/generated/upgraded-default-left.png) |
+| Theme | Preview | Download |
+|---|---|---|
+| Default | [![Default](docs/showcase/generated/upgraded-default.png)](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-v2.1.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-v2.1.0.zip) |
+| Black | [![Black](docs/showcase/generated/upgraded-black.png)](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-v2.1.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-v2.1.0.zip) |
+| Strokeless | [![Strokeless](docs/showcase/generated/upgraded-strokeless.png)](../../releases/download/v2.1.0/posys-upgraded-universal-linux-strokeless-v2.1.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-strokeless-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-strokeless-v2.1.0.zip) |
+| Default Left | [![Default Left](docs/showcase/generated/upgraded-default-left.png)](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-left-v2.1.0.tar.xz) | [Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-left-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-left-v2.1.0.zip) |
 
 Classic wrinkdater-era showcase images: [`docs/showcase/`](docs/showcase/).
 
