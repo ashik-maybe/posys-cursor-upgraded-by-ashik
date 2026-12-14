@@ -61,9 +61,6 @@ def check_archive(path, flavor_name):
             present = {n[len(prefix) :] for n in names if n.startswith(prefix)}
             # canonical files present?
             for role, (canonical, aliases) in B.ROLE_LINUX.items():
-                slug = tdir
-                for f_name in B.FLAVORS.values():
-                    pass
                 # derive slug from dir name suffix
                 s = tdir
                 for pre in (

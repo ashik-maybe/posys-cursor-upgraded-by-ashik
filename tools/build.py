@@ -351,8 +351,6 @@ def main():
         with tarfile.open(arc, "w:xz") as tf:
             add_file_to_tar(tf, "install.sh", install_sh, 0o755)
             for slug, (dir_name, _d, files, links, idx) in themes.items():
-                if flavor_name in ("original", "improved"):
-                    pass
                 add_theme_to_tar(tf, "", dir_name, files, links, idx)
         built.append(arc)
         print("built", arc.name)

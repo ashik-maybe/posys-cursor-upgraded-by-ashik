@@ -73,7 +73,7 @@ install_theme() {
 	name=$(basename "$theme_dir")
 	mkdir -p "$ICON_DIR" "$XDG_ICON_DIR"
 	case "$name" in
-	    ""|/*|*/*) echo "invalid theme name: $name" >&2; exit 1 ;;
+	    ""|.|..|/*|*/*) echo "invalid theme name: $name" >&2; exit 1 ;;
 	esac
 	rm -rf "${ICON_DIR:?}/$name" "${XDG_ICON_DIR:?}/$name"
 	cp -r "$theme_dir" "$ICON_DIR/$name"

@@ -19,7 +19,9 @@
 - Unified `tools/install.sh` (X11 + Wayland auto-detection) replaces
   `x11_install.sh` / `wl_install.sh` / `linux_install.sh`.
 - Union of both authors' Extras (tailed/notail pointers, beam & precise
-  variants, wrong-finger and skin-tone hands, Max-128 animations).
+  variants, skin-tone hands, Max-128 animations). The "wrong finger"
+  hand/pin/person novelties are separated into opt-in `*-meme-extras-*`
+  packs, excluded from the main extras.
 - Strokeless and Black Point Outside 125&175% schemes restored from
   upstream v1.5; Mono Black Point Outside retained from the Improved lineage.
 
