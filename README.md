@@ -117,12 +117,6 @@ default download stays clean:
 
 ## ⬇️ Download (Linux)
 
-**Start here:** [`posys-original-universal-linux-v1.5.0.tar.xz`](../../releases/download/v2.1.0/posys-original-universal-linux-v1.5.0.tar.xz) — Original artwork + full DPI ladder, all themes + extras in one file.
-
-**Start here:** [`posys-improved-universal-linux-v2.0.0.tar.xz`](../../releases/download/v2.1.0/posys-improved-universal-linux-v2.0.0.tar.xz) — Improved artwork + full DPI ladder, all themes + extras in one file.
-
-**Start here:** [`posys-upgraded-universal-linux-v2.1.0.tar.xz`](../../releases/download/v2.1.0/posys-upgraded-universal-linux-v2.1.0.tar.xz) — Upgraded artwork + full DPI ladder, all themes + extras in one file.
-
 
 Every per-theme archive (152 assets total) is on the [v2.1.0 release page](../../releases/tag/v2.1.0) — or use the per-theme links in the preview tables above.
 
@@ -160,9 +154,6 @@ Extras packs (all editions): [Linux original](../../releases/download/v2.1.0/pos
 
 
 ## 🪟 Download & install (Windows)
-
-**Start here:** [`posys-original-universal-windows-v1.5.0.zip`](../../releases/download/v2.1.0/posys-original-universal-windows-v1.5.0.zip)
-— Original artwork + full DPI ladder, all themes in one file.
 
 
 All-in-one Windows archives are in the [Which edition](#which-edition-is-for-me) table above; per-theme zips follow the same naming as Linux (`posys-<flavor>-windows-<theme>-<version>.zip`).
