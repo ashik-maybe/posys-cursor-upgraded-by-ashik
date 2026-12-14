@@ -1,14 +1,18 @@
 #!/bin/sh
 # Posy's Cursor installer — X11 + Wayland.
 # Usage:
-#   ./install.sh [theme-dir-name] [--size N]
+#   ./install.sh                              interactive (terminal only)
+#   ./install.sh [theme-dir-name] [--size N]  scripted
 #   ./install.sh --extra <role>/<variant> [--theme <installed-theme-dir>]
+#   ./install.sh --interactive                force interactive prompts
 set -eu
 
 THEME=""
 SIZE="32"
 EXTRA=""
 THEME_OVERRIDE=""
+INTERACTIVE=0
+APPLY_DE=1
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -36,9 +40,14 @@ while [ $# -gt 0 ]; do
 		THEME_OVERRIDE="${1#--theme=}"
 		shift
 		;;
+	-i | --interactive)
+		INTERACTIVE=1
+		shift
+		;;
 	-h | --help)
 		echo "Usage: install.sh [theme-dir-name] [--size N]"
 		echo "       install.sh --extra <role>/<variant> [--theme <theme-dir>]"
+		echo "       install.sh --interactive  (prompts for theme/size/extras)"
 		exit 0
 		;;
 	-*)
@@ -79,6 +88,7 @@ install_theme() {
 	cp -r "$theme_dir" "$ICON_DIR/$name"
 	cp -r "$theme_dir" "$XDG_ICON_DIR/$name"
 
+	if [ "$APPLY_DE" = 1 ]; then
 	# GNOME / GTK
 	if command -v gsettings >/dev/null 2>&1; then
 		gsettings set org.gnome.desktop.interface cursor-theme "$name" 2>/dev/null || true
@@ -100,6 +110,9 @@ install_theme() {
 	if command -v flatpak >/dev/null 2>&1; then
 		flatpak override --user --filesystem=~/.icons:ro 2>/dev/null || true
 		flatpak override --user --env=XCURSOR_THEME="$name" --env=XCURSOR_SIZE="$SIZE" 2>/dev/null || true
+	fi
+	else
+		echo "Desktop integration skipped (files only)."
 	fi
 	echo "Installed '$name' (size $SIZE)."
 	echo "For a full effect in every session, also export:"
@@ -134,7 +147,68 @@ install_extra() {
 	echo "Installed extra '$EXTRA' into theme '$theme_name'."
 }
 
-if [ -n "$EXTRA" ]; then
+
+interactive_pick() {
+	# Numbered theme picker + size/DE/extras prompts. Sets THEME, SIZE,
+	# APPLY_DE and (optionally) EXTRA/THEME_OVERRIDE for the flow below.
+	echo "Available themes:"
+	n=0
+	choices=""
+	for d in "$SCRIPT_DIR"/posy-*; do
+		[ -d "$d/cursors" ] || continue
+		n=$((n + 1))
+		choices="$choices $d"
+		echo "  $n) $(basename "$d")"
+	done
+	if [ "$n" -eq 0 ]; then
+		echo "no theme directories found next to this script" >&2
+		exit 1
+	fi
+	if [ "$n" -eq 1 ]; then
+		THEME=$(basename "$choices")
+		echo "Using the bundled theme: $THEME"
+	else
+		while :; do
+			printf "Pick a theme number: "
+			read -r pick || exit 1
+			case "$pick" in
+				''|*[!0-9]*) echo "enter a number" >&2 ;;
+				*)
+					[ "$pick" -ge 1 ] && [ "$pick" -le "$n" ] && break
+					echo "out of range" >&2 ;;
+			esac
+		done
+		# shellcheck disable=SC2086
+		set -- $choices
+		eval "THEME=\$(basename \"\${$pick}\")"
+	fi
+	printf "Cursor size [1080p=24, 1440p=32, 4K=48] (%s): " "$SIZE"
+	if read -r ans; then
+		case "$ans" in
+			''|*[!0-9]*) ;;
+			*) SIZE="$ans" ;;
+		esac
+	fi
+	printf "Apply to desktop (GNOME/KDE/Flatpak/X11)? [Y/n]: "
+	if read -r ans; then
+		case "$ans" in
+			n|N|no|No) APPLY_DE=0 ;;
+		esac
+	fi
+	if [ -d "$SCRIPT_DIR/extras" ]; then
+		printf "Extra to install (e.g. beam/beam-free-center, blank for none): "
+		if read -r ans && [ -n "$ans" ]; then
+			EXTRA="$ans"
+			THEME_OVERRIDE=$(basename "$THEME")
+		fi
+	fi
+}
+
+if [ "$INTERACTIVE" = 1 ] || { [ -t 0 ] && [ -z "$THEME" ] && [ -z "$EXTRA" ]; }; then
+	interactive_pick
+fi
+
+if [ -n "$EXTRA" ] && [ "$INTERACTIVE" = 0 ]; then
 	install_extra
 	exit 0
 fi
@@ -172,3 +246,6 @@ if [ ! -d "$theme_path/cursors" ]; then
 	exit 1
 fi
 install_theme "$theme_path"
+if [ -n "$EXTRA" ] && [ "$INTERACTIVE" = 1 ]; then
+	install_extra
+fi
