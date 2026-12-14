@@ -19,25 +19,26 @@ Always credit: Posy, wrinkdater, Neil Munck (Left), Jens-3302 (Unintrusive beam)
 ## Golden rules
 
 1. `sources/` is the only hand-edited artwork. `dist/` is generated — never edit it or archives.
-2. Editions never cross-contaminate: `sources/original/` = Posy's pixels + hotspots untouched.
-   `sources/improved/` = v1.5 base + wrinkdater changes only, per `MERGE.md`.
-3. Never delete a displaced variant silently — extras preserve both authors' work.
+2. Editions are three tiers: `sources/original/` = Posy's pixels and hotspots untouched; `sources/improved/` = v1.5 base plus wrinkdater changes only, per `MERGE.md`; `sources/upgraded/` = Improved-derived artwork plus Upgraded changes, with any Improved-derived modifications noted in `MERGE.md`.
+3. Never delete a displaced variant silently — extras preserve prior work.
 4. No merging to `main` and no release tags without the maintainer's explicit approval.
 5. Atomic commits (one concern each); verify before committing; leave a clean tree.
 
 ## Repository map
 
 ```
-sources/original/<theme>/<role>.cur|.ani      10 themes, upstream v1.5 (+ verbatim _install.inf templates)
-sources/improved/<theme>/<role>.cur|.ani      11 themes, merged lineage
+sources/original/<theme>/<role>.cur|.ani      themes, upstream v1.5 (+ verbatim _install.inf templates)
+sources/improved/<theme>/<role>.cur|.ani      themes, merged lineage
+sources/upgraded/<theme>/<role>.cur|.ani       themes, Improved-derived plus Upgraded changes
 sources/extras/original/<role>/<variant>.*    upstream extras
 sources/extras/improved/<role>/<variant>.*    union extras + displaced upstream variants
-sources/extras/meme/<edition>/<role>/...      opt-in "wrong finger" novelties (meme packs only)
-tools/build.py          Linux archives: 4 flavors -> dist/*.tar.xz (44)
-tools/build_windows.py  Windows archives: 4 flavors -> dist/*.zip (44)
+sources/extras/upgraded/<role>/<variant>.*    Upgraded extras
+sources/extras/meme/<edition>/<role>/...      opt-in "wrong finger" novelties (meme packs only; editions include upgraded)
+tools/build.py          Linux archives built per flavor -> dist/*.tar.xz
+tools/build_windows.py  Windows archives built per flavor -> dist/*.zip
 tools/windows_names.py  upstream/wrinkdater filename + scheme-name tables
 tools/cursorlib.py      .cur/.ani parse/write + Xcursor writer (pixel-validated vs win2xcur)
-tools/verify.py         gate: expected 88 archives, roles, symlinks, inf refs, ladders
+tools/verify.py         gate: expected 152 archives, roles, symlinks, inf refs, ladders
 tools/install.sh        unified X11+Wayland installer (bundled in Linux archives)
 tools/migrate_sources.py  one-off migration that produced sources/ (provenance)
 tools/make_showcase.py  preview grids -> docs/showcase/generated/
@@ -57,27 +58,26 @@ MERGE.md  CHANGELOG.md  LICENSE  README.md
   names must stay distinct per flavor so editions install side-by-side.
 - Archive pattern: `posys-<flavor>-<platform>[-<theme>]-<version>.tar.xz|.zip`;
   extras `posys-<edition>-extras-<platform>-<version>.*`; meme prefix `meme-`.
-- Versions: Original assets `v1.5.0`, Improved `v2.0.0`, one release tag `v2.0.0`.
+- Versions: Original assets `v1.5.0`, Improved `v2.0.0`, Upgraded `v2.1.0`, one release tag `v2.1.0`.
 
 ## Flavor matrix
 
 | Flavor | Artwork | Sizes | Platforms |
 |---|---|---|---|
 | `original` | sources/original | legacy 32–128 (+125&175% buckets) | Linux + Windows |
-| `original-universal` | sources/original | ladder 16–256 (anim. 16–128) | Linux + Windows |
-| `improved` | sources/improved | legacy 32–128 (+buckets) | Linux + Windows |
-| `improved-universal` | sources/improved | ladder 16–256 (anim. 16–128) | Linux + Windows |
-
-Universal flavors exclude bucket themes (`*-125-175`): the dense ladder
-subsumes Posy's combined 125&175% sets. Legacy flavors keep them.
+| `original-universal` | sources/original | ladder 16–256 (anim. 16–128), includes bucket themes | Linux + Windows |
+| `improved` | sources/improved | legacy 32–128 (+125&175% buckets) | Linux + Windows |
+| `improved-universal` | sources/improved | ladder 16–256 (anim. 16–128), includes bucket themes | Linux + Windows |
+| `upgraded` | sources/upgraded | legacy 32–128 (+125&175% buckets) | Linux + Windows |
+| `upgraded-universal` | sources/upgraded | ladder 16–256 (anim. 16–128), includes bucket themes | Linux + Windows |
 
 ## Commands
 
 ```sh
-uv run --with pillow python tools/build.py          # all 88 archives (~10 min)
+uv run --with pillow python tools/build.py          # all 152 archives (~10 min)
 uv run --with pillow python tools/build.py --linux-only
 uv run --with pillow python tools/build.py --windows-only
-uv run --with pillow python tools/build.py --flavors original,improved
+uv run --with pillow python tools/build.py --flavors original,improved,upgraded
 uv run --with pillow python tools/verify.py         # must print VERIFY OK
 shellcheck -S warning tools/install.sh              # must be clean
 uv run --with pillow python tools/make_showcase.py  # preview grids
@@ -172,19 +172,16 @@ headers crediting Posy and, for Improved, wrinkdater — see existing files as t
 
 ## Known exceptions (do not "fix")
 
-- **Strokeless:** `working` is a static `.cur`; upstream `cross.cur` fills
-  the *forbidden* role; no pin/person artwork exists in either edition.
-- **Original pin/person:** only Default Left (`default-left`) ships them upstream; other
-  Original themes legitimately lack them (exception logic in `verify.py` + `build.py:MISSING_OK`).
-- **Bucket themes** (`default-125-175`, `black-125-175`,
-  `black-point-outside-125-175`) exist only in Legacy flavors.
-- **`linux/custom`** from the pre-restructure tree was a one-off build —
-  superseded by extras variants, intentionally not carried over.
+- **Strokeless (Original):** `working` is a static `.cur`; upstream `cross.cur` fills the *forbidden* role; no pin/person artwork exists in Original.
+- **Strokeless (Improved):** no pin/person artwork exists in Improved.
+- **Strokeless (Upgraded):** complete set including derived strokeless-style pin/person.
+- **Original pin/person:** only Default Left (`default-left`) ships them upstream; other Original themes legitimately lack them (exception logic in `verify.py` + `build.py:MISSING_OK`).
+- **`linux/custom`** from the pre-restructure tree was a one-off build — superseded by extras variants, intentionally not carried over.
 
 ## Release process
 
-1. Full build + `verify.py` → `VERIFY OK` (88 archives), smoke-install tests pass.
-2. Maintainer approval → `git tag v2.0.0`.
+1. Full build + `verify.py` → `VERIFY OK` (152 archives), smoke-install tests pass.
+2. Maintainer approval → `git tag v2.1.0`.
 3. Workflow builds the container and uploads `dist/*.tar.xz` + `dist/*.zip`.
 4. Release notes group assets by edition/flavor, with the Windows structural-verification caveat.
 5. Refresh GitHub repo metadata if anything changed: `gh repo edit` description/homepage/topics.

@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.0 — Upgraded edition (2026)
+- Added **Upgraded** edition: built on Improved with targeted refinements.
+  Left-handed beam and precise designs updated to current artwork; Strokeless
+  completed to the full role set with derived strokeless-style pin and person.
+- **Universal DPI ladder expanded**: Universal flavors in all editions now
+  include the 125&175% bucket themes, so a single Universal package covers
+  fractional scaling sets alongside the full ladder.
+- Release packaging expanded to 152 archives (76 Linux, 76 Windows) across
+  Original, Improved, and Upgraded (Legacy and Universal), including extras
+  and meme packs for each edition. Single release tag **v2.1.0**.
+
 ## v2.0.0 — this fork (`restructure/onepointfive`, ultimate restructure)
 - Standardized repository: sole source trees under `sources/original` and
   `sources/improved`, canonical role filenames, generated output in `dist/`.
