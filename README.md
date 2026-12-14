@@ -49,7 +49,6 @@ Windows archives are planned for a later release; the source trees in
 
 ```sh
 tar -xf posys-improved-universal-linux-v2.0.0.tar.xz
-cd posys-improved-universal-linux-v2.0.0   # folder name inside the archive
 ./install.sh posy-improved-universal-default --size 32
 ```
 

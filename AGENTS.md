@@ -61,7 +61,7 @@ Role → Linux canonical + aliases live in `tools/build.py:ROLE_LINUX`
 
 ```sh
 pip install Pillow            # or use the container
-python3 tools/build.py        # -> dist/*.tar.xz (42 archives)
+python3 tools/build.py        # -> dist/*.tar.xz (44 archives incl. 2 meme packs)
 python3 tools/verify.py       # must print VERIFY OK
 podman build -f Containerfile -t posys-cursors .   # reproducible build
 ```
