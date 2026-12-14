@@ -1,0 +1,18 @@
+# build output
+dist/
+
+# local reference artifacts (Posy's upstream files; re-download from
+# https://michieldb.nl/other/cursors/ if needed — intentionally not in repo)
+/All Posy's Cursors 1.5.zip
+/*.ai
+/*.svg
+
+# python
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# container / editors
+/buildah/
+.DS_Store
