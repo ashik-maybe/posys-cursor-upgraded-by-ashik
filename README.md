@@ -5,8 +5,7 @@
 Hand-drawn cursors by **Posy (Michiel de Boer)**, kept complete: his latest
 upstream release (**v1.5**, 2026-10-06), the **wrinkdater Improved** lineage
 rebased on top of it, and a **universal DPI ladder** so every theme stays
-crisp at any screen resolution and cursor size — on Linux today, Windows
-packaging coming in a later release.
+crisp at any screen resolution and cursor size — on Linux and Windows.
 
 > *I am not responsible if anything happens to software or hardware.*
 
@@ -25,6 +24,18 @@ Complete preview grids for every Improved theme are in
 | Default Left | ![Default Left](docs/showcase/generated/default-left.png) |
 | Black Point Outside | ![Black Point Outside](docs/showcase/generated/black-point-outside.png) |
 | Mono Black Point Outside | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
+
+### Original Universal
+
+| Theme | Preview |
+|---|---|
+| Default | ![Default](docs/showcase/generated/original-default.png) |
+| Black | ![Black](docs/showcase/generated/original-black.png) |
+| Mono | ![Mono](docs/showcase/generated/original-mono.png) |
+| Mono Black | ![Mono Black](docs/showcase/generated/original-mono-black.png) |
+| Strokeless | ![Strokeless](docs/showcase/generated/original-strokeless.png) |
+| Default Left | ![Default Left](docs/showcase/generated/original-default-left.png) |
+| Black Point Outside | ![Black Point Outside](docs/showcase/generated/original-black-point-outside.png) |
 
 Classic wrinkdater-era showcase images: [`docs/showcase/`](docs/showcase/).
 
@@ -50,13 +61,14 @@ default download stays clean:
 
 ## ⬇️ Download (Linux)
 
-**Start here:** [`posys-improved-universal-linux-v2.0.0.tar.xz`](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz)
-— Improved artwork + full DPI ladder, all 8 themes + extras in one file.
+**Start here:** [`posys-original-universal-linux-v1.5.0.tar.xz`](../../releases/download/v2.0.0/posys-original-universal-linux-v1.5.0.tar.xz) — Original artwork + full DPI ladder, all themes + extras in one file.
+
+**Start here:** [`posys-improved-universal-linux-v2.0.0.tar.xz`](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz) — Improved artwork + full DPI ladder, all 8 themes + extras in one file.
 
 | Flavor | All-in-one | Also available |
 |---|---|---|
 | Improved Universal ⭐ | [⬇ improved-universal v2.0.0](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz) | per-theme ×8 |
-| Original Universal | [⬇ original-universal v1.5.0](../../releases/download/v2.0.0/posys-original-universal-linux-v1.5.0.tar.xz) | per-theme ×7 |
+| Original Universal ⭐ (“Posy purist + any DPI — start here”) | [⬇ original-universal v1.5.0](../../releases/download/v2.0.0/posys-original-universal-linux-v1.5.0.tar.xz) | per-theme ×7 |
 | Improved (legacy sizes) | [⬇ improved v2.0.0](../../releases/download/v2.0.0/posys-improved-linux-v2.0.0.tar.xz) | per-theme ×11 |
 | Original (pristine) | [⬇ original v1.5.0](../../releases/download/v2.0.0/posys-original-linux-v1.5.0.tar.xz) | per-theme ×10 |
 | Extras packs | [⬇ original extras](../../releases/download/v2.0.0/posys-original-extras-linux-v1.5.0.tar.xz) · [⬇ improved extras](../../releases/download/v2.0.0/posys-improved-extras-linux-v2.0.0.tar.xz) | — |
@@ -86,6 +98,27 @@ Per-theme archives follow `posys-<flavor>-linux-<theme>-<version>.tar.xz`
 Browse/download everything from the [v2.0.0 release](../../releases/tag/v2.0.0) page.
 
 </details>
+
+### Download by display scaling (100% / 125% / 175%)
+
+Posy ships **combined 125&175% sets**: one theme whose frames are pre-scaled
+so both Windows fractional scalings land on exact pixels. Universal flavors
+cover every scale with exact-size frames and are recommended for most
+people; the Legacy sets below are for exact-authenticity setups.
+
+**100% scaling** — Universal all-in-ones serve every size exactly:
+
+- Linux: [Improved Universal](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz) · [Original Universal](../../releases/download/v2.0.0/posys-original-universal-linux-v1.5.0.tar.xz)
+- Windows: [Improved Universal](../../releases/download/v2.0.0/posys-improved-universal-windows-v2.0.0.zip) · [Original Universal](../../releases/download/v2.0.0/posys-original-universal-windows-v1.5.0.zip)
+- Legacy 100% sets: [Original](../../releases/download/v2.0.0/posys-original-linux-v1.5.0.tar.xz) · [Improved](../../releases/download/v2.0.0/posys-improved-linux-v2.0.0.tar.xz) (Linux) · [Original](../../releases/download/v2.0.0/posys-original-windows-v1.5.0.zip) · [Improved](../../releases/download/v2.0.0/posys-improved-windows-v2.0.0.zip) (Windows)
+
+**125% & 175% scaling** — Posy's combined bucket sets (Legacy flavors; per-theme):
+
+| Theme | Original | Improved |
+|---|---|---|
+| Default 125&175% | [Linux](../../releases/download/v2.0.0/posys-original-linux-default-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-original-windows-default-125-175-v1.5.0.zip) | [Linux](../../releases/download/v2.0.0/posys-improved-linux-default-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-improved-windows-default-125-175-v2.0.0.zip) |
+| Black 125&175% | [Linux](../../releases/download/v2.0.0/posys-original-linux-black-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-original-windows-black-125-175-v1.5.0.zip) | [Linux](../../releases/download/v2.0.0/posys-improved-linux-black-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-improved-windows-black-125-175-v2.0.0.zip) |
+| Black Point Outside 125&175% | [Linux](../../releases/download/v2.0.0/posys-original-linux-black-point-outside-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-original-windows-black-point-outside-125-175-v1.5.0.zip) | [Linux](../../releases/download/v2.0.0/posys-improved-linux-black-point-outside-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.0.0/posys-improved-windows-black-point-outside-125-175-v2.0.0.zip) |
 
 ### Which edition is for me?
 
@@ -124,6 +157,31 @@ tar -xf posys-improved-extras-linux-v2.0.0.tar.xz
 **Pick a size:** 1080p ≈ 24 · 1440p ≈ 32 · 4K ≈ 48 · huge displays /
 accessibility ≈ 64+. Universal themes embed exact frames for all of these.
 
+## 🪟 Download & install (Windows)
+
+**Start here:** [`posys-original-universal-windows-v1.5.0.zip`](../../releases/download/v2.0.0/posys-original-universal-windows-v1.5.0.zip)
+— Original artwork + full DPI ladder, all themes in one file.
+
+| Flavor | All-in-one |
+|---|---|
+| Improved Universal ⭐ | [⬇ improved-universal v2.0.0](../../releases/download/v2.0.0/posys-improved-universal-windows-v2.0.0.zip) |
+| Original Universal ⭐ | [⬇ original-universal v1.5.0](../../releases/download/v2.0.0/posys-original-universal-windows-v1.5.0.zip) |
+| Improved (legacy sizes) | [⬇ improved v2.0.0](../../releases/download/v2.0.0/posys-improved-windows-v2.0.0.zip) |
+| Original (pristine) | [⬇ original v1.5.0](../../releases/download/v2.0.0/posys-original-windows-v1.5.0.zip) |
+
+Per-theme zips follow the same naming as Linux:
+`posys-<flavor>-windows-<theme>-<version>.zip`
+(e.g. `posys-improved-universal-windows-black-v2.0.0.zip`).
+Browse/download everything from the [v2.0.0 release](../../releases/tag/v2.0.0) page.
+
+**Install:**
+
+1. Unzip the archive.
+2. Open the theme folder of your choice.
+3. Right-click `_install.inf` → **Install**.
+4. Open Mouse Pointer settings (Settings → Personalization → Themes → Mouse
+   pointer, or search "Mouse pointer settings") and select the new scheme.
+
 ## ❓ FAQ
 
 **Cursor looks blurry / wrong size?** You're probably on a Legacy theme
@@ -136,8 +194,8 @@ settings anytime.
 **Uninstall?** Delete `~/.icons/posy-*` (and `~/.local/share/icons/posy-*`),
 then re-select your previous theme in settings.
 
-**Windows?** Archives are planned for a later release (Phase 10);
-the artwork in `sources/` is ready. Watch the repo to get notified.
+**Windows?** Windows archives (`.zip`) are available alongside the Linux
+ones — see [🪟 Download & install (Windows)](#-download--install-windows).
 
 ## Credits & license
 
