@@ -217,7 +217,7 @@ def main():
         out_path = OUT_DIR / f"upgraded-{theme}.png"
         image.save(out_path)
         print(f"wrote {out_path.relative_to(ROOT)} ({image.width}x{image.height})")
-    for theme in THEMES:
+    for theme in THEMES + ["default-125-175", "black-125-175", "black-point-outside-125-175"]:
         theme_dir = SRC_DIR / theme
         if not theme_dir.is_dir():
             print(f"WARNING: missing theme dir {theme_dir}", file=sys.stderr)

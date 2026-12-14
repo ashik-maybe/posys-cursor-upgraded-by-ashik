@@ -38,7 +38,7 @@ def expected_archives():
             names.append(f"posys-{flavor_name}-linux-{slug}-{v}.tar.xz")
     for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
         names.append(f"posys-{_ed}-extras-linux-{_v}.tar.xz")
-        names.append(f"posys-{_ed}-meme-extras-linux-{_v}.tar.xz")
+    names.append("posys-meme-extras-linux-v2.1.0.tar.xz")
     for flavor_name, flavor in B.FLAVORS.items():
         v = flavor["version"]
         names.append(f"posys-{flavor_name}-windows-{v}.zip")
@@ -46,7 +46,7 @@ def expected_archives():
             names.append(f"posys-{flavor_name}-windows-{slug}-{v}.zip")
     for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
         names.append(f"posys-{_ed}-extras-windows-{_v}.zip")
-        names.append(f"posys-{_ed}-meme-extras-windows-{_v}.zip")
+    names.append("posys-meme-extras-windows-v2.1.0.zip")
     return names
 
 
@@ -120,6 +120,8 @@ def check_archive(path, flavor_name):
         names = set(members)
         if "install.sh" not in names:
             errors.append("install.sh missing")
+        if "uninstall.sh" not in names:
+            errors.append("uninstall.sh missing")
         # theme dirs: any posy-*/index.theme
         themes = {}
         for name in names:

@@ -33,12 +33,12 @@ sources/upgraded/<theme>/<role>.cur|.ani       themes, Improved-derived plus Upg
 sources/extras/original/<role>/<variant>.*    upstream extras
 sources/extras/improved/<role>/<variant>.*    union extras + displaced upstream variants
 sources/extras/upgraded/<role>/<variant>.*    Upgraded extras
-sources/extras/meme/<edition>/<role>/...      opt-in "wrong finger" novelties (meme packs only; editions include upgraded)
+sources/extras/meme/<edition>/<role>/...      opt-in "wrong finger" novelties (single union meme pack per platform)
 tools/build.py          Linux archives built per flavor -> dist/*.tar.xz
 tools/build_windows.py  Windows archives built per flavor -> dist/*.zip
 tools/windows_names.py  upstream/wrinkdater filename + scheme-name tables
 tools/cursorlib.py      .cur/.ani parse/write + Xcursor writer (pixel-validated vs win2xcur)
-tools/verify.py         gate: expected 152 archives, roles, symlinks, inf refs, ladders
+tools/verify.py         gate: expected 148 archives, roles, symlinks, inf refs, ladders
 tools/install.sh        unified X11+Wayland installer (bundled in Linux archives)
 tools/migrate_sources.py  one-off migration that produced sources/ (provenance)
 tools/make_showcase.py  preview grids -> docs/showcase/generated/
@@ -74,7 +74,7 @@ MERGE.md  CHANGELOG.md  LICENSE  README.md
 ## Commands
 
 ```sh
-uv run --with pillow python tools/build.py          # all 152 archives (~10 min)
+uv run --with pillow python tools/build.py          # all 148 archives (~10 min)
 uv run --with pillow python tools/build.py --linux-only
 uv run --with pillow python tools/build.py --windows-only
 uv run --with pillow python tools/build.py --flavors original,improved,upgraded
@@ -180,7 +180,7 @@ headers crediting Posy and, for Improved, wrinkdater — see existing files as t
 
 ## Release process
 
-1. Full build + `verify.py` → `VERIFY OK` (152 archives), smoke-install tests pass.
+1. Full build + `verify.py` → `VERIFY OK` (148 archives), smoke-install tests pass.
 2. Maintainer approval → `git tag v2.1.0`.
 3. Workflow builds the container and uploads `dist/*.tar.xz` + `dist/*.zip`.
 4. Release notes group assets by edition/flavor, with the Windows structural-verification caveat.

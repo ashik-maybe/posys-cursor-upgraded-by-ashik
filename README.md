@@ -43,82 +43,60 @@ accessibility ≈ 64+. Universal themes embed exact frames for all of these.
 
 ## 👀 See them
 
-Complete preview grids for every Improved theme are in
-[`docs/showcase/generated/`](docs/showcase/generated/):
+One table, everything visible: every Universal theme (click a name to download) plus the opt-in meme replacements. All preview grids: [`docs/showcase/generated/`](docs/showcase/generated/).
 
-| Theme | Preview |
-|---|---|
-| **Default** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-v2.0.0.zip)) | ![Default](docs/showcase/generated/default.png) |
-| **Black** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-v2.0.0.zip)) | ![Black](docs/showcase/generated/black.png) |
-| **Mono** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-v2.0.0.zip)) | ![Mono](docs/showcase/generated/mono.png) |
-| **Mono Black** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-v2.0.0.zip)) | ![Mono Black](docs/showcase/generated/mono-black.png) |
-| **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-strokeless-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-strokeless-v2.0.0.zip)) | ![Strokeless](docs/showcase/generated/strokeless.png) |
-| **Default Left** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-left-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-left-v2.0.0.zip)) | ![Default Left](docs/showcase/generated/default-left.png) |
-| **Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-point-outside-v2.0.0.zip)) | ![Black Point Outside](docs/showcase/generated/black-point-outside.png) |
-| **Mono Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-point-outside-v2.0.0.zip)) | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
-
-### Original Universal
-
-| Theme | Preview |
-|---|---|
-| **Default** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-v1.5.0.zip)) | ![Default](docs/showcase/generated/original-default.png) |
-| **Black** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-v1.5.0.zip)) | ![Black](docs/showcase/generated/original-black.png) |
-| **Mono** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-v1.5.0.zip)) | ![Mono](docs/showcase/generated/original-mono.png) |
-| **Mono Black** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-black-v1.5.0.zip)) | ![Mono Black](docs/showcase/generated/original-mono-black.png) |
-| **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-strokeless-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-strokeless-v1.5.0.zip)) | ![Strokeless](docs/showcase/generated/original-strokeless.png) |
-| **Default Left** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-left-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-left-v1.5.0.zip)) | ![Default Left](docs/showcase/generated/original-default-left.png) |
-| **Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-point-outside-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-point-outside-v1.5.0.zip)) | ![Black Point Outside](docs/showcase/generated/original-black-point-outside.png) |
-
-### Upgraded (by ash)
-
-Same previews for the Upgraded edition — note the completed **Strokeless**
-(with derived strokeless-style pin/person) and **Default Left** with the
-current beam/precise designs. All 11 themes:
-[`docs/showcase/generated/`](docs/showcase/generated/).
-
-| Theme | Preview |
-|---|---|
-| **Default** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-v2.1.0.zip)) | ![Default](docs/showcase/generated/upgraded-default.png) |
-| **Black** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-v2.1.0.zip)) | ![Black](docs/showcase/generated/upgraded-black.png) |
-| **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-strokeless-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-strokeless-v2.1.0.zip)) | ![Strokeless](docs/showcase/generated/upgraded-strokeless.png) |
-| **Default Left** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-left-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-left-v2.1.0.zip)) | ![Default Left](docs/showcase/generated/upgraded-default-left.png) |
+| Type | Theme | Preview |
+|---|---|---|
+| Original Universal | **Default** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-v1.5.0.zip)) | ![Default](docs/showcase/generated/original-default.png) |
+| Original Universal | **Black** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-v1.5.0.zip)) | ![Black](docs/showcase/generated/original-black.png) |
+| Original Universal | **Mono** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-v1.5.0.zip)) | ![Mono](docs/showcase/generated/original-mono.png) |
+| Original Universal | **Mono Black** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-mono-black-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-mono-black-v1.5.0.zip)) | ![Mono Black](docs/showcase/generated/original-mono-black.png) |
+| Original Universal | **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-strokeless-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-strokeless-v1.5.0.zip)) | ![Strokeless](docs/showcase/generated/original-strokeless.png) |
+| Original Universal | **Default Left** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-left-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-left-v1.5.0.zip)) | ![Default Left](docs/showcase/generated/original-default-left.png) |
+| Original Universal | **Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-point-outside-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-point-outside-v1.5.0.zip)) | ![Black Point Outside](docs/showcase/generated/original-black-point-outside.png) |
+| Original Universal | **Default 125&175%** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-default-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-default-125-175-v1.5.0.zip)) | ![Default 125&175%](docs/showcase/generated/original-default-125-175.png) |
+| Original Universal | **Black 125&175%** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-125-175-v1.5.0.zip)) | ![Black 125&175%](docs/showcase/generated/original-black-125-175.png) |
+| Original Universal | **Black Point Outside 125&175%** ([Linux](../../releases/download/v2.1.0/posys-original-universal-linux-black-point-outside-125-175-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-universal-windows-black-point-outside-125-175-v1.5.0.zip)) | ![Black Point Outside 125&175%](docs/showcase/generated/original-black-point-outside-125-175.png) |
+| Improved Universal | **Default** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-v2.0.0.zip)) | ![Default](docs/showcase/generated/default.png) |
+| Improved Universal | **Black** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-v2.0.0.zip)) | ![Black](docs/showcase/generated/black.png) |
+| Improved Universal | **Mono** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-v2.0.0.zip)) | ![Mono](docs/showcase/generated/mono.png) |
+| Improved Universal | **Mono Black** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-v2.0.0.zip)) | ![Mono Black](docs/showcase/generated/mono-black.png) |
+| Improved Universal | **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-strokeless-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-strokeless-v2.0.0.zip)) | ![Strokeless](docs/showcase/generated/strokeless.png) |
+| Improved Universal | **Default Left** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-left-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-left-v2.0.0.zip)) | ![Default Left](docs/showcase/generated/default-left.png) |
+| Improved Universal | **Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-point-outside-v2.0.0.zip)) | ![Black Point Outside](docs/showcase/generated/black-point-outside.png) |
+| Improved Universal | **Mono Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-mono-black-point-outside-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-mono-black-point-outside-v2.0.0.zip)) | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
+| Improved Universal | **Default 125&175%** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-default-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-default-125-175-v2.0.0.zip)) | ![Default 125&175%](docs/showcase/generated/default-125-175.png) |
+| Improved Universal | **Black 125&175%** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-125-175-v2.0.0.zip)) | ![Black 125&175%](docs/showcase/generated/black-125-175.png) |
+| Improved Universal | **Black Point Outside 125&175%** ([Linux](../../releases/download/v2.1.0/posys-improved-universal-linux-black-point-outside-125-175-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-universal-windows-black-point-outside-125-175-v2.0.0.zip)) | ![Black Point Outside 125&175%](docs/showcase/generated/black-point-outside-125-175.png) |
+| Upgraded Universal | **Default** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-v2.1.0.zip)) | ![Default](docs/showcase/generated/upgraded-default.png) |
+| Upgraded Universal | **Black** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-v2.1.0.zip)) | ![Black](docs/showcase/generated/upgraded-black.png) |
+| Upgraded Universal | **Mono** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-mono-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-mono-v2.1.0.zip)) | ![Mono](docs/showcase/generated/upgraded-mono.png) |
+| Upgraded Universal | **Mono Black** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-mono-black-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-mono-black-v2.1.0.zip)) | ![Mono Black](docs/showcase/generated/upgraded-mono-black.png) |
+| Upgraded Universal | **Strokeless** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-strokeless-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-strokeless-v2.1.0.zip)) | ![Strokeless](docs/showcase/generated/upgraded-strokeless.png) |
+| Upgraded Universal | **Default Left** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-left-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-left-v2.1.0.zip)) | ![Default Left](docs/showcase/generated/upgraded-default-left.png) |
+| Upgraded Universal | **Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-point-outside-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-point-outside-v2.1.0.zip)) | ![Black Point Outside](docs/showcase/generated/upgraded-black-point-outside.png) |
+| Upgraded Universal | **Mono Black Point Outside** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-mono-black-point-outside-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-mono-black-point-outside-v2.1.0.zip)) | ![Mono Black Point Outside](docs/showcase/generated/upgraded-mono-black-point-outside.png) |
+| Upgraded Universal | **Default 125&175%** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-default-125-175-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-default-125-175-v2.1.0.zip)) | ![Default 125&175%](docs/showcase/generated/upgraded-default-125-175.png) |
+| Upgraded Universal | **Black 125&175%** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-125-175-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-125-175-v2.1.0.zip)) | ![Black 125&175%](docs/showcase/generated/upgraded-black-125-175.png) |
+| Upgraded Universal | **Black Point Outside 125&175%** ([Linux](../../releases/download/v2.1.0/posys-upgraded-universal-linux-black-point-outside-125-175-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-universal-windows-black-point-outside-125-175-v2.1.0.zip)) | ![Black Point Outside 125&175%](docs/showcase/generated/upgraded-black-point-outside-125-175.png) |
+| Meme (replacement) | **hand-wrong-finger** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![hand/hand-wrong-finger](docs/showcase/generated/meme/improved-hand-wrong-finger.png) |
+| Meme (replacement) | **hand-wrong-finger-left** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![hand/hand-wrong-finger-left](docs/showcase/generated/meme/improved-hand-wrong-finger-left.png) |
+| Meme (replacement) | **hand-wrong-finger-black** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![hand/hand-wrong-finger-black](docs/showcase/generated/meme/improved-hand-wrong-finger-black.png) |
+| Meme (replacement) | **person-wrong-finger-default** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![person/person-wrong-finger-default](docs/showcase/generated/meme/improved-person-wrong-finger-default.png) |
+| Meme (replacement) | **person-wrong-finger-mono** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![person/person-wrong-finger-mono](docs/showcase/generated/meme/improved-person-wrong-finger-mono.png) |
+| Meme (replacement) | **person-wrong-finger-mono-black** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![person/person-wrong-finger-mono-black](docs/showcase/generated/meme/improved-person-wrong-finger-mono-black.png) |
+| Meme (replacement) | **person-wrong-finger-black** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![person/person-wrong-finger-black](docs/showcase/generated/meme/improved-person-wrong-finger-black.png) |
+| Meme (replacement) | **pin-wrong-finger-default** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![pin/pin-wrong-finger-default](docs/showcase/generated/meme/improved-pin-wrong-finger-default.png) |
+| Meme (replacement) | **pin-wrong-finger-mono** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![pin/pin-wrong-finger-mono](docs/showcase/generated/meme/improved-pin-wrong-finger-mono.png) |
+| Meme (replacement) | **pin-wrong-finger-mono-black** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![pin/pin-wrong-finger-mono-black](docs/showcase/generated/meme/improved-pin-wrong-finger-mono-black.png) |
+| Meme (replacement) | **pin-wrong-finger-black** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-meme-extras-windows-v2.1.0.zip)) | ![pin/pin-wrong-finger-black](docs/showcase/generated/meme/improved-pin-wrong-finger-black.png) |
 
 Classic wrinkdater-era showcase images: [`docs/showcase/`](docs/showcase/).
-
-**Opt-in meme pack** — the "wrong finger" novelty hand/pin/person cursors
-from both authors' extras, kept separate from the main extras so the
-default download stays clean:
-
-**Improved meme pack** ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) — replacements, one per role:
-
-| Variant (replaces) | Preview |
-|---|---|
-| **hand-wrong-finger** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![hand/hand-wrong-finger](docs/showcase/generated/meme/improved-hand-wrong-finger.png) |
-| **hand-wrong-finger-left** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![hand/hand-wrong-finger-left](docs/showcase/generated/meme/improved-hand-wrong-finger-left.png) |
-| **hand-wrong-finger-black** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![hand/hand-wrong-finger-black](docs/showcase/generated/meme/improved-hand-wrong-finger-black.png) |
-| **person-wrong-finger-default** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![person/person-wrong-finger-default](docs/showcase/generated/meme/improved-person-wrong-finger-default.png) |
-| **person-wrong-finger-mono** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![person/person-wrong-finger-mono](docs/showcase/generated/meme/improved-person-wrong-finger-mono.png) |
-| **person-wrong-finger-mono-black** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![person/person-wrong-finger-mono-black](docs/showcase/generated/meme/improved-person-wrong-finger-mono-black.png) |
-| **person-wrong-finger-black** (replaces `person`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![person/person-wrong-finger-black](docs/showcase/generated/meme/improved-person-wrong-finger-black.png) |
-| **pin-wrong-finger-default** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![pin/pin-wrong-finger-default](docs/showcase/generated/meme/improved-pin-wrong-finger-default.png) |
-| **pin-wrong-finger-mono** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![pin/pin-wrong-finger-mono](docs/showcase/generated/meme/improved-pin-wrong-finger-mono.png) |
-| **pin-wrong-finger-mono-black** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![pin/pin-wrong-finger-mono-black](docs/showcase/generated/meme/improved-pin-wrong-finger-mono-black.png) |
-| **pin-wrong-finger-black** (replaces `pin`) ([Linux](../../releases/download/v2.1.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-improved-meme-extras-windows-v2.0.0.zip)) | ![pin/pin-wrong-finger-black](docs/showcase/generated/meme/improved-pin-wrong-finger-black.png) |
-
-**Original meme pack** ([Linux](../../releases/download/v2.1.0/posys-original-meme-extras-linux-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-meme-extras-windows-v1.5.0.zip)) — replacements, one per role:
-
-| Variant (replaces) | Preview |
-|---|---|
-| **hand-wrong-finger** (replaces `hand`) ([Linux](../../releases/download/v2.1.0/posys-original-meme-extras-linux-v1.5.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-original-meme-extras-windows-v1.5.0.zip)) | ![hand/hand-wrong-finger](docs/showcase/generated/meme/original-hand-wrong-finger.png) |
-
-**Upgraded meme pack** — same 11 variants as Improved. [Linux](../../releases/download/v2.1.0/posys-upgraded-meme-extras-linux-v2.1.0.tar.xz) · [Windows](../../releases/download/v2.1.0/posys-upgraded-meme-extras-windows-v2.1.0.zip)
-
-
 
 ## ⬇️ Download (Linux)
 
 
-Every per-theme archive (152 assets total) is on the [v2.1.0 release page](../../releases/tag/v2.1.0) — or use the per-theme links in the preview tables above.
+Every per-theme archive (148 assets total) is on the [v2.1.0 release page](../../releases/tag/v2.1.0) — or use the per-theme links in the preview tables above.
 
 ### Download by display scaling (100% / 125% / 175%)
 

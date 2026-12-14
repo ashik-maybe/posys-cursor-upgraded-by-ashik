@@ -340,7 +340,9 @@ def build_extras_pack(tf, edition, flavor_name, version, src=None, title=None, n
     if not src.exists():
         return
     install_sh = (ROOT / "tools" / "install.sh").read_bytes()
+    uninstall_sh = (ROOT / "tools" / "uninstall.sh").read_bytes()
     add_file_to_tar(tf, "install.sh", install_sh, 0o755)
+    add_file_to_tar(tf, "uninstall.sh", uninstall_sh, 0o755)
     readme = (
         f"Posy's Cursor — {title or edition.capitalize() + ' Extras'} ({version})\n"
         "Single-cursor replacements. Install a theme first (see the theme\n"
@@ -391,6 +393,7 @@ def main():
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     install_sh = (ROOT / "tools" / "install.sh").read_bytes()
+    uninstall_sh = (ROOT / "tools" / "uninstall.sh").read_bytes()
     wanted = [f for f in FLAVORS if not args.flavors or f in args.flavors.split(",")]
     built = []
     for flavor_name in wanted:
@@ -409,6 +412,7 @@ def main():
         arc = out / f"posys-{flavor_name}-linux-{version}.tar.xz"
         with tarfile.open(arc, "w:xz") as tf:
             add_file_to_tar(tf, "install.sh", install_sh, 0o755)
+            add_file_to_tar(tf, "uninstall.sh", uninstall_sh, 0o755)
             for slug, (dir_name, _d, files, links, idx) in themes.items():
                 add_theme_to_tar(tf, "", dir_name, files, links, idx)
         built.append(arc)
@@ -418,6 +422,7 @@ def main():
             arc = out / f"posys-{flavor_name}-linux-{slug}-{version}.tar.xz"
             with tarfile.open(arc, "w:xz") as tf:
                 add_file_to_tar(tf, "install.sh", install_sh, 0o755)
+                add_file_to_tar(tf, "uninstall.sh", uninstall_sh, 0o755)
                 add_theme_to_tar(tf, "", dir_name, files, links, idx)
             built.append(arc)
     # extras packs (one per edition)
@@ -433,32 +438,52 @@ def main():
             build_extras_pack(tf, edition, edition, version)
         built.append(arc)
         print("built", arc.name)
-    # meme packs: opt-in wrong-finger novelties, kept out of the main extras
-    for edition, version in (
-        ("original", "v1.5.0"),
-        ("improved", "v2.0.0"),
-        ("upgraded", "v2.1.0"),
-    ):
-        if edition not in wanted:
-            continue
-        arc = out / f"posys-{edition}-meme-extras-linux-{version}.tar.xz"
+    # meme pack: ONE union pack per platform (all editions' variants, deduped).
+    # Original's sole variant is byte-identical to Improved's; Upgraded == Improved.
+    marc = out / "posys-meme-extras-linux-v2.1.0.tar.xz"
+    with tarfile.open(marc, "w:xz") as tf:
+        # build via a temp merged view using build_extras_pack on first edition,
+        # then append not-yet-seen variants from the others is complex; instead
+        # write directly:
+        install_sh = (ROOT / "tools" / "install.sh").read_bytes()
+        uninstall_sh = (ROOT / "tools" / "uninstall.sh").read_bytes()
+        add_file_to_tar(tf, "install.sh", install_sh, 0o755)
+        add_file_to_tar(tf, "uninstall.sh", uninstall_sh, 0o755)
         note = (
-            'NOTE: this is an opt-in novelty pack ("wrong finger" cursors\n'
+            "NOTE: this is an opt-in novelty pack (\"wrong finger\" cursors\n"
             "from the upstream/wrinkdater extras). It is intentionally not\n"
             "part of the main extras packs.\n"
         )
-        with tarfile.open(arc, "w:xz") as tf:
-            build_extras_pack(
-                tf,
-                edition,
-                edition,
-                version,
-                src=ROOT / "sources" / "extras" / "meme" / edition,
-                title=f"{edition.capitalize()} Meme Extras (opt-in)",
-                note=note,
-            )
-        built.append(arc)
-        print("built", arc.name)
+        readme = (
+            "Posy's Cursor — Meme Extras (opt-in) (v2.1.0)\n"
+            "Single-cursor replacements (wrong-finger hand/pin/person).\n"
+            "Install a theme first, then run: ./install.sh --extra <role>/<variant>\n"
+            + note
+        ).encode()
+        add_file_to_tar(tf, "README.txt", readme)
+        seen = set()
+        for edition in ("upgraded", "improved", "original"):
+            src = ROOT / "sources" / "extras" / "meme" / edition
+            if not src.exists():
+                continue
+            for path in sorted(src.rglob("*")):
+                if not path.is_file() or path.suffix.lower() not in (".cur", ".ani"):
+                    continue
+                role, variant = path.parent.name, path.stem
+                if (role, variant) in seen or role not in ROLE_LINUX:
+                    continue
+                seen.add((role, variant))
+                canonical, aliases = ROLE_LINUX[role]
+                data = write_xcursor(legacy_images(path, role))
+                add_file_to_tar(tf, f"extras/{role}/{variant}/{canonical}", data)
+                for alias in aliases:
+                    ti = tarfile.TarInfo(f"extras/{role}/{variant}/{alias}")
+                    ti.type = tarfile.SYMTYPE
+                    ti.linkname = canonical
+                    ti.mode = 0o777
+                    tf.addfile(ti)
+    built.append(marc)
+    print("built", marc.name)
     print(f"linux archives: {len(built)}")
     if not args.linux_only:
         import build_windows
