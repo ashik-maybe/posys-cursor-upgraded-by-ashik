@@ -1,4 +1,4 @@
-<img alt="Posys Cursors Improved by wrinkdater" src="./docs/showcase/Posys Cursors Improved by wrinkdater.png" width="100%">
+<img alt="Posy's Cursor Improved by ash" src="./docs/showcase/banner.png" width="100%">
 
 # Posy's Cursors — Ultimate Edition
 
@@ -27,6 +27,14 @@ Complete preview grids for every Improved theme are in
 | Mono Black Point Outside | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
 
 Classic wrinkdater-era showcase images: [`docs/showcase/`](docs/showcase/).
+
+**Opt-in meme pack** — the "wrong finger" novelty hand/pin/person cursors
+from both authors' extras, kept separate from the main extras so the
+default download stays clean:
+
+![Meme extras — Improved](docs/showcase/generated/meme-improved.png)
+
+![Meme extras — Original](docs/showcase/generated/meme-original.png)
 
 **Theme guide:**
 
@@ -109,6 +117,8 @@ export XCURSOR_SIZE=32
 ```sh
 tar -xf posys-improved-extras-linux-v2.0.0.tar.xz
 ./install.sh --extra beam/beam-free-center
+# meme pack (opt-in, separate archive) works the same way:
+# ./install.sh --extra hand/hand-wrong-finger-black
 ```
 
 **Pick a size:** 1080p ≈ 24 · 1440p ≈ 32 · 4K ≈ 48 · huge displays /
