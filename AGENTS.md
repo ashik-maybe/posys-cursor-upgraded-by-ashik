@@ -99,7 +99,7 @@ HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 3
 | New theme | `sources/<edition>/<slug>/` + `build.py:THEMES,FLAVORS` + `windows_names.py` + inf template (Original) — see Recipes |
 | New cursor role | `build.py:ROLE_LINUX` + every theme's sources + verify exceptions |
 | Linux name/alias change | `build.py:ROLE_LINUX` only |
-| Windows filename/scheme change | `tools/windows_names.py` (+ inf template if Original) |
+| Windows filename/scheme change | `tools/windows_names.py` (+ inf template if Original). Source `<role>.cur/.ani` filenames NEVER change — canonical role stems are permanent |
 | Ladder sizes, hotspot scaling | `build.py:STATIC_LADDER, ANIM_LADDER, universal_images()` |
 | Fix pixels/hotspot of a cursor | only that edition's source file; follow `MERGE.md` if cross-edition |
 | Add an extra | `sources/extras/<edition>/<role>/<variant>.cur|.ani` (auto-packed both platforms) |
@@ -110,17 +110,20 @@ HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 3
 ## End-to-end recipes
 
 **Add a theme:** ① create `sources/<edition>/<slug>/<role>.cur|.ani` for every role it ships
-② register slug in `build.py:THEMES` + add to each relevant `FLAVORS[].themes`
-③ add `windows_names.py` entries (filenames per edition; Original also needs a committed
-`_install.inf` template in its source dir) ④ run `make_showcase.py`, add README rows
-⑤ full build + verify.
+(slug = lowercase-hyphen descriptive name, e.g. `black-point-outside`) ② register slug in
+`build.py:THEMES` + add it to every flavor of its edition it belongs to (Universal too,
+unless it is a 125&175% bucket variant) ③ add `windows_names.py` entries (filenames per
+edition; Original also needs its upstream `_install.inf` extracted verbatim from Posy's
+release zip into the source dir) ④ if it legitimately lacks roles, record them in
+`build.py:MISSING_OK[slug]` ⑤ run `make_showcase.py`, add README rows ⑥ full build + verify.
 
 **Add a role:** ① add source file to every theme that ships it ② `build.py:ROLE_LINUX`
 (canonical + aliases) ③ `build_windows.SCHEME_ORDER` + `COPY_ORDER` + `windows_names` per theme
 ④ `make_showcase.ROLE_ORDER` ⑤ verify exceptions if some themes legitimately lack it ⑥ rebuild + verify.
 
 **Add an extra:** place file at `sources/extras/<edition>/<role>/<variant>.cur|.ani`
-(role dir name MUST be a canonical role — packers skip anything else silently);
+(role dir name MUST be a canonical role — packers skip anything else silently; the file
+stem becomes the variant name verbatim, so name it cleanly);
 meme content goes to `sources/extras/meme/<edition>/<role>/` instead. Rebuild + verify.
 
 **Change artwork:** edit only the owning edition's source file. If the change
@@ -128,8 +131,10 @@ crosses editions, record it in `MERGE.md` first. Rebuild + verify; displaced
 old versions go to extras, never vanish.
 
 **Bump version / release:** versions live in `build.py:FLAVORS` (Original `v1.5.0`,
-Improved `v2.0.0`) — update those, every README release URL, and `CHANGELOG.md`
-together, then follow the Release checklist below.
+Improved `v2.0.0`); editions version independently — patch = packaging fixes,
+minor = new theme/role/artwork, major = new upstream base. Update those values,
+every README release URL, `CHANGELOG.md`, and any literal version examples in
+this file, together; then follow the Release checklist below.
 
 **Generated text files** (infs, info texts, pack READMEs) must carry attribution
 headers crediting Posy and, for Improved, wrinkdater — see existing files as templates.
@@ -169,8 +174,8 @@ headers crediting Posy and, for Improved, wrinkdater — see existing files as t
 
 - **Strokeless:** `working` is a static `.cur`; upstream `cross.cur` fills
   the *forbidden* role; no pin/person artwork exists in either edition.
-- **Original pin/person:** only Default Left ships them upstream; other
-  Original themes legitimately lack them (verify exception).
+- **Original pin/person:** only Default Left (`default-left`) ships them upstream; other
+  Original themes legitimately lack them (exception logic in `verify.py` + `build.py:MISSING_OK`).
 - **Bucket themes** (`default-125-175`, `black-125-175`,
   `black-point-outside-125-175`) exist only in Legacy flavors.
 - **`linux/custom`** from the pre-restructure tree was a one-off build —
