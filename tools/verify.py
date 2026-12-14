@@ -36,17 +36,35 @@ def expected_archives():
         names.append(f"posys-{flavor_name}-linux-{v}.tar.xz")
         for slug in flavor["themes"]:
             names.append(f"posys-{flavor_name}-linux-{slug}-{v}.tar.xz")
-    for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
+    for _ed, _v in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
         names.append(f"posys-{_ed}-extras-linux-{_v}.tar.xz")
-    names.append("posys-meme-extras-linux-v2.1.0.tar.xz")
+    for _ed, _v in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
+        names.append(f"posys-{_ed}-meme-extras-linux-{_v}.tar.xz")
     for flavor_name, flavor in B.FLAVORS.items():
         v = flavor["version"]
         names.append(f"posys-{flavor_name}-windows-{v}.zip")
         for slug in flavor["themes"]:
             names.append(f"posys-{flavor_name}-windows-{slug}-{v}.zip")
-    for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
+    for _ed, _v in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
         names.append(f"posys-{_ed}-extras-windows-{_v}.zip")
-    names.append("posys-meme-extras-windows-v2.1.0.zip")
+    for _ed, _v in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
+        names.append(f"posys-{_ed}-meme-extras-windows-{_v}.zip")
     return names
 
 
@@ -190,6 +208,22 @@ def check_archive(path, flavor_name):
     return errors
 
 
+def check_readme(expected):
+    import re
+
+    errors = []
+    md = (ROOT / "README.md").read_text()
+    for url in re.findall(r"releases/download/[^/]+/([^)\s]+)", md):
+        if url not in expected:
+            errors.append(f"README: release link not in expected archives: {url}")
+    for link in re.findall(r"\]\(([^)]+)\)", md) + re.findall(r'src="([^"]+)"', md):
+        if link.startswith(("http://", "https://", "../../", "#")):
+            continue
+        if not (ROOT / link.split("#")[0]).exists():
+            errors.append(f"README: broken relative link: {link}")
+    return errors
+
+
 def main():
     dist = ROOT / "dist"
     expected = expected_archives()
@@ -202,6 +236,7 @@ def main():
     )
     missing = [n for n in expected if n not in present]
     extra = [n for n in present if n not in expected]
+    all_errors += check_readme(set(expected))
     if missing:
         all_errors += [f"MISSING archive: {n}" for n in missing]
     if extra:
