@@ -1,140 +1,102 @@
-<img alt="Posys Cursors Improved by wrinkdater" src="./Showcase Images/Posys Cursors Improved by wrinkdater.png" />
+<img alt="Posys Cursors Improved by wrinkdater" src="./docs/showcase/Posys Cursors Improved by wrinkdater.png" />
 
-# Schemes Showcase
-<table><thead><tr><td></td><td align="center">Default</td><td align="center">Mono</td><td align="center">Mono-B</td><td align="center">Black</td><td rowspan="18"></td><td colspan="5" align="center">Extras</td></tr>
-<tr><td>pointer</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/pointer.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/pointer.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/Tailed%20pointers/pointer.png" width="48" height="48"></td><td></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/Tailed%20pointers/Black%20pointer.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>help</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/helpp.png" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/help.png" alt="Image" width="48" height="48"></td><td colspan="5" rowspan="3"></td></tr>
-<tr><td>working</td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/working.gif" alt="Image" width="32" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono/working.gif" alt="Image" width="29" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono%20Black/working.gif" alt="Image" width="29" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black/working.gif" alt="Image" width="32" height="48"></td></tr>
-<tr><td>busy</td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/busy.gif" alt="Image" width="46" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono%20%26%20Mono%20Black/busy.gif" alt="Image" width="46" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/busy.gif" alt="Image" width="46" height="48"></td></tr>
-<tr><td>beam</td><td colspan="4" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/beamm.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/beam/Free%20Center%20Negative%20beam.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/beam/Unintrusive%20Negative%20beam.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/beam/Negative%20beam.png" alt="Image" width="48" height="48"></td>
-<td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/beam/Unintrusive%20beam.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/beam/Free%20Center%20beam.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>unavailable</td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/unavailable.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono/unavailable.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono%20Black/unavailable.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black/unavailable.png" alt="Image" width="48" height="48"></td><td colspan="5" rowspan="6"></td></tr>
-<tr><td>vertical</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/vertical.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/vertical.png" alt="Image" width="48" height="48"></td></tr><tr><td>horizontal</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/horizontal.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/horizontal.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>diagonal_1</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/diagonal_1.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/diagonal_1.png" alt="Image" width="48" height="48"></td></tr><tr><td>diagonal_2</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/diagonal_2.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/diagonal_2.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>move</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/move.png" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/move.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>link</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/link.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/link.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/Wrong%20Finger%20link/link.png" width="48" height="48"></td><td></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/Wrong%20Finger%20link/Black%20link.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>precise</td><td colspan="4" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/precise.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/precise/precise%20v2.png" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/precise/Negative%20precise.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/precise/Negative%20precise%20v2.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>pen</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/pen.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/pen.png" alt="Image" width="48" height="48"></td><td colspan="5" rowspan="2"></td></tr><tr><td>alternate</td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default%20%26%20Mono/alt.png" alt="Image" width="48" height="48"></td><td colspan="2" align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black%20%26%20Mono%20Black/alt.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>pin</td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/pin.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono/pin.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono%20Black/pin.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black/pin.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/pin/Wrong%20Finger%20for%20Default%20pin.png" width="48" height="48"></td>
-<td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/pin/Wrong%20Finger%20for%20Mono%20pin.png" width="48" height="48"></td><td rowspan="2"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/pin/Wrong%20Finger%20for%20Mono%20Black%20pin.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/pin/Wrong%20Finger%20for%20Black%20pin.png" alt="Image" width="48" height="48"></td></tr>
-<tr><td>person</td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Default/person.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono/person.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Mono%20Black/person.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Black/person.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/person/Wrong%20Finger%20for%20Default%20person.png" width="48" height="48"></td>
-<td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/person/Wrong%20Finger%20for%20Mono%20person.png" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/person/Wrong%20Finger%20for%20Mono%20Black%20person.png" alt="Image" width="48" height="48"></td><td align="center"><img src="https://raw.githubusercontent.com/wrinkdater/Posys-Cursors-Improved-by-wrinkdater/refs/heads/main/Showcase%20Images/Extras/person/Wrong%20Finger%20for%20Black%20person.png" alt="Image" width="48" height="48"></td></tr>
-</thead></table>
+# Posy's Cursors — Ultimate Edition
 
-## NOTE: I am not responsible if anything happens to software or hardware.
+The complete Posy's Cursor collection by **Posy (Michiel de Boer)**, with the
+**wrinkdater Improved** lineage rebased onto the latest upstream release
+(**v1.5**, 2026-10-06), plus universal DPI scaling so every theme looks right
+at any screen resolution and cursor size.
 
-The cursors and installers are backwards compatible all the way from WinXP to Win11!
+> *I am not responsible if anything happens to software or hardware.*
+> Cursors and installers are backwards compatible from WinXP to Win11.
 
-The source cursors were created by Michiel de Boer aka Posy: http://www.michieldb.nl/other/cursors/
+## Download (Linux)
 
-## Installation:
+From the [GitHub Releases](../../releases) page — pick your flavor and theme.
+Every highlight below the all-in-one row is also available as a single-theme
+archive named `posys-<flavor>-linux-<theme>-<version>.tar.xz`.
 
-***Agree to these terms:*** I am not responsible if anything happens to software or hardware.
-You can always manually install the cursors, or check the installer yourself by opening it in Notepad.
+| Flavor | All-in-one archive | Themes |
+|---|---|---|
+| **Original** (Posy v1.5, pristine) | `posys-original-linux-v1.5.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside, default-125-175, black-125-175, black-point-outside-125-175 |
+| **Original Universal** (Posy v1.5 + DPI ladder) | `posys-original-universal-linux-v1.5.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside |
+| **Improved** (wrinkdater, legacy sizes) | `posys-improved-linux-v2.0.0.tar.xz` | all Original themes + mono-black-point-outside |
+| **Improved Universal** (wrinkdater + DPI ladder) | `posys-improved-universal-linux-v2.0.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside, mono-black-point-outside |
 
-### Windows
+Extras packs: `posys-original-extras-linux-v1.5.0.tar.xz` (Posy's extras) and
+`posys-improved-extras-linux-v2.0.0.tar.xz` (union of both authors' extras:
+tailed/notail pointers, beam & precise variants, skin-tone hands,
+pin/person variants, Max-128 animations).
 
-1. Drag the containing folder out of the Zip file.
+Opt-in novelty pack (kept separate from the extras above):
+`posys-original-meme-extras-linux-v1.5.0.tar.xz` /
+`posys-improved-meme-extras-linux-v2.0.0.tar.xz` — the "wrong finger"
+hand/pin/person novelty cursors from both authors' extras.
 
-2. Open the folder and go into the windows folder.
+Windows archives are planned for a later release; the source trees in
+`sources/` are already Windows-ready.
 
-3. Right click the "_install" file, and choose "install" in the menu. Discard any warning messages if they appear.
+### Which flavor should I pick?
 
-4. Use the drop down menu to select the cursor theme and click OK. Agree with a message if it appears.
+- **Original** — exactly what Posy ships, untouched. Choose this for authenticity.
+- **Original Universal** — same artwork, but built at 16–256 px so fractional
+  scaling (125/150/175%) and any Linux cursor size (16–64+) stays crisp.
+- **Improved** — tail-less pointers, corrected hotspots & colors, extra
+  pin/person roles — the wrinkdater improvements, on the v1.5 base.
+- **Improved Universal** — Improved artwork **and** the full DPI ladder. ← start here
 
-5. Enjoy!
+## Install (Linux)
 
-### Linux
-
-**X11**
-1. Go in the linux folder and do the following:
-
-   a. See which one of the variants you want
-
-   b. Run the file called `x11_install.sh` with the name of the folder that you want to install, like this:
-
-       ../x11_install.sh default
-
-   c. It will organize all the files in your `~/.icons` folder and the cursor should change immediately
-
-3. Place `xrdb -merge ~/.Xresources` into the rc file of your shell or your `.xinitrc` for it to be updated on startup
-
-4. Enjoy!
-
-**Wayland**
-1. Go in the linux folder and do the following:
-
-   a. See which one of the variants you want
-
-   b. Run the file called `wl_install.sh` with the name of the folder that you want to install, like this:
-
-       ../wl_install.sh default
-
-   c. It will organize all the files in your `~/.icons` folder and the cursor should change immediately
-
-3. Follow the help message at the end of the install and you'll be good to go
-
-4. Enjoy!
-
-**Converting cursors:**
-
-> [!important]
-> This requires you to create a venv in python like this:
-> 
->       python3 -m venv new_env
-> After doing so, you must install the win2xcur utility like this:
-> 
->       pip install win2xcur
-> The convertor requires this to function
-
-There is a `linux_convertor.ps1` script that takes 0 or 1 argument
-    
-- If no argument is given and the linux folder does not exist, then the script will create the linux folder and build all the corresponding duplicates of the windows variants (except for the extras folder, since the files in there dont follow the same conventions as the other folders and their contents)
-    
-- If an argument is given, then it will consider that to be a sub-folder in the windows folder and only make a copy of that on the linux side, this option is given so that the user may create their own custom folder (which can be named anything) and run the convertor on that folder to create a custom arrangement of the cursors
-```
-usage: linux_convertor.ps1 my_custom_set # or dont put anything and it'll try and convert everything
+```sh
+tar -xf posys-improved-universal-linux-v2.0.0.tar.xz
+cd posys-improved-universal-linux-v2.0.0   # folder name inside the archive
+./install.sh posy-improved-universal-default --size 32
 ```
 
-## License: "[Attribution-NonCommercial](https://creativecommons.org/licenses/by-nc/4.0/deed.en)" (free to use, change and distribute for non-commercial use)
+`install.sh` handles X11 and Wayland (GNOME, KDE, wlroots, XWayland,
+Flatpak) and is idempotent — re-running replaces its config lines instead
+of appending duplicates.
 
-## Changelog:
+Extras, after installing a theme:
 
-2025-04-25 (v1.92) by wrinkdater:
-- added Wrong Finger cursors for pin and person in Extras.
+```sh
+./install.sh --extra beam/beam-free-center
+```
 
-2025-02-07 (v1.91) by wrinkdater:
-- fixed colors for help.cur in Default, Mono, Default for 125&175% scales and Default Left schemes.
+DPI/size guide: 1080p ≈ 24, 1440p ≈ 32, 4K ≈ 48; with fractional scaling
+the Universal themes serve every size exactly (16–256 px embedded).
 
-2025-01-23 (v1.9) by wrinkdater:
-- added Unintrusive beam by Jens-3302 and fixed it in Extras;
-- added Unintrusive Negative beam in Extras;
-- fixed vertical cursor in Default, Mono and Left schemes;
-- added Left Wrong Finger hand and Tailed Left  pointer in Extras.
+## The DPI story
 
-2024-11-05 (v1.8) by wrinkdater:
-- added Default Left scheme (meant for the left handed) by Neil Munck;
-- added 125&175% variants of Default and Black schemes;
-- added 125&175% variants of Default and Black cursors with tail in Extras;
-- added Black Point Outside and Mono Black Point Outside schemes;
-- added Black Point Outside cursor with tail in Extras;
-- returned Max 128 versions for animated cursors in Extras;
-- fixed hot spots (clickpoints) for all cursors.
+Stock cursor files embed only 32/48/64/96/128 px frames, so small sizes
+(16–24) get downscaled blur and fractional scaling lands between frames.
+The **Universal** flavors rebuild every cursor as a dense ladder
+(16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256;
+animated to 128) derived from Posy's largest frames with per-size
+hotspot scaling — one theme for any display. Posy's vector sheet
+(`.ai`/`.svg` from michieldb.nl) was evaluated for exact-size rendering
+and rejected by pixel validation (it is preview artwork, not production
+frames), so all sizes derive from his raster frames — see `MERGE.md`.
 
-2022-11-17 (v1.7) by wrinkdater:
-- verified compatibility with Windows 11;
-- improved installation script with the subsequent appearance of the cursor settings window;
-- added some new cursors in Extras.
+## Building
 
-2022-05-24 (v1.6) by wrinkdater:
-- returned two cursors in Extras: default/black cursors with tail.
+```sh
+podman build -t posys-cursors -f Containerfile .
+podman run --rm -v "$PWD/dist:/app/dist" posys-cursors
+# or locally:  pip install Pillow && python3 tools/build.py
+python3 tools/verify.py
+```
 
-2022-05-11 (v1.5) by wrinkdater:
-- added new cursors: pin black, person black and mono forbidden;
-- changed stroke color for forbidden cursor standard scheme.
+## Credits & license
 
-2021-11-08 (v1.4) by wrinkdater: 
-- added pin and person pointers to .inf installers for original scale schemes;
-- removed strokeless scheme and some extra pointers;
-- removed tail from all cursors;
-- added new cursors: white alt, mono person black, mono pin black, black hand wrong finger.
+- Original design/artwork: **Posy (Michiel de Boer)** — michieldb.nl/other/cursors
+- Improved lineage: **wrinkdater** (hotspots, pin/person roles, recolors,
+  tail removal, Mono Black Point Outside, extras) — rebased on v1.5 here
+- Left-handed mirroring: **Neil Munck** · Unintrusive beam: **Jens-3302**
+- Linux ports, DPI ladder, packaging: this repository (`CHANGELOG.md`)
+
+License: **[Attribution-NonCommercial (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.en)**
+— free to use, change and distribute for non-commercial use. See `LICENSE`.
+
+Showcase images: [`docs/showcase/`](docs/showcase/) ·
+Merge decisions: [`MERGE.md`](MERGE.md) · History: [`CHANGELOG.md`](CHANGELOG.md)
