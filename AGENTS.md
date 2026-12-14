@@ -1,103 +1,155 @@
 # AGENTS.md — Posy's Cursors (Ultimate)
 
-Dual-edition cursor themes (Original = Posy v1.5 pristine · Improved =
-wrinkdater rebased on v1.5), Linux + Windows releases, universal DPI ladder.
+Everything a human or AI agent needs to work on this project correctly.
+User-facing docs live in `README.md`; merge history in `MERGE.md`.
 
-## ⚡ Golden rules
+## What this project is
 
-1. `sources/` is truth. `dist/` is generated — **never hand-edit it or archives**.
-2. **Editions never cross-contaminate:** `sources/original/` = Posy's pixels+hotspots
-   untouched. `sources/improved/` = v1.5 + wrinkdater changes only per `MERGE.md`.
-3. Displaced variants → `sources/extras/improved/upstream-variants/<role>/`, never delete.
-4. License **CC BY-NC 4.0** (see `LICENSE`). Credit always: Posy (Michiel de Boer),
-   wrinkdater, Neil Munck (Left), Jens-3302 (Unintrusive beam).
-5. Branch `restructure/onepointfive` until maintainer says merge. **No merge/tag without explicit approval.**
-6. Atomic commits (one concern each). Verify before committing. Clean tree at handoff.
+Complete Posy cursor collection (by Posy / Michiel de Boer), in two editions:
 
-## Map
+- **Original** — upstream v1.5 artwork exactly as shipped.
+- **Improved** — wrinkdater's improvements (hotspots, colors, tail-less
+  pointers, pin/person roles, extra schemes) rebased onto upstream v1.5.
+
+Both editions build for **Linux** (`.tar.xz`, Xcursor) and **Windows**
+(`.zip`, `.cur`/`.ani` + `_install.inf`), each in *Legacy* sizes and
+*Universal DPI ladder* sizes. License: **CC BY-NC 4.0** (`LICENSE`).
+Always credit: Posy, wrinkdater, Neil Munck (Left), Jens-3302 (Unintrusive beam).
+
+## Golden rules
+
+1. `sources/` is the only hand-edited artwork. `dist/` is generated — never edit it or archives.
+2. Editions never cross-contaminate: `sources/original/` = Posy's pixels + hotspots untouched.
+   `sources/improved/` = v1.5 base + wrinkdater changes only, per `MERGE.md`.
+3. Never delete a displaced variant silently — extras preserve both authors' work.
+4. No merging to `main` and no release tags without the maintainer's explicit approval.
+5. Atomic commits (one concern each); verify before committing; leave a clean tree.
+
+## Repository map
 
 ```
-sources/original/<slug>/<role>.cur|.ani    # 10 themes — Posy v1.5 as shipped
-sources/improved/<slug>/<role>.cur|.ani    # 11 themes — merged (see MERGE.md)
-sources/extras/original/<role>/<variant>.* # Posy's extras
-sources/extras/improved/<role>/<variant>.* # union extras + displaced upstream variants
-sources/extras/meme/<edition>/<role>/...   # opt-in "wrong finger" — meme packs ONLY
-tools/build.py       # Linux flavors -> dist/*.tar.xz (44 archives)
-tools/build_windows.py  # Windows flavors -> dist/*.zip (44 archives)
-tools/windows_names.py  # upstream/wrinkdater filename + scheme tables
-tools/cursorlib.py   # .cur/.ani parse/write + Xcursor writer (pixel-validated vs win2xcur)
-tools/verify.py      # THE gate: expected archives, roles, symlinks, ladders
-tools/install.sh     # unified X11+Wayland installer, bundled in every archive
-tools/migrate_sources.py  # one-off migration that built sources/ (provenance, don't rerun blindly)
-tools/make_showcase.py    # generated preview grids -> docs/showcase/generated/
-docs/showcase/       # wrinkdater-era images + generated/
-Containerfile        # python:3.12-slim, ENTRYPOINT tools/build.py
-.github/workflows/release.yml  # tag v* -> container -> GitHub Release (dist/*.tar.xz)
-MERGE.md CHANGELOG.md LICENSE README.md
+sources/original/<theme>/<role>.cur|.ani      10 themes, upstream v1.5 (+ verbatim _install.inf templates)
+sources/improved/<theme>/<role>.cur|.ani      11 themes, merged lineage
+sources/extras/original/<role>/<variant>.*    upstream extras
+sources/extras/improved/<role>/<variant>.*    union extras + displaced upstream variants
+sources/extras/meme/<edition>/<role>/...      opt-in "wrong finger" novelties (meme packs only)
+tools/build.py          Linux archives: 4 flavors -> dist/*.tar.xz (44)
+tools/build_windows.py  Windows archives: 4 flavors -> dist/*.zip (44)
+tools/windows_names.py  upstream/wrinkdater filename + scheme-name tables
+tools/cursorlib.py      .cur/.ani parse/write + Xcursor writer (pixel-validated vs win2xcur)
+tools/verify.py         gate: expected 88 archives, roles, symlinks, inf refs, ladders
+tools/install.sh        unified X11+Wayland installer (bundled in Linux archives)
+tools/migrate_sources.py  one-off migration that produced sources/ (provenance)
+tools/make_showcase.py  preview grids -> docs/showcase/generated/
+tools/make_banner.py    README hero banner -> docs/showcase/banner.png
+docs/showcase/          classic wrinkdater images + generated/ previews
+Containerfile           python:3.12-slim + uv; ENTRYPOINT tools/build.py
+.github/workflows/release.yml   tag v* -> container build -> GitHub Release
+MERGE.md  CHANGELOG.md  LICENSE  README.md
 ```
 
-## Conventions (pointers, not copies)
+## Naming conventions
 
-- Roles (17): `pointer help working busy beam forbidden hand pen alt precise move vertical horizontal diag-nesw diag-nwse pin person`
-- Theme slugs, flavors, versions, bucket flags: `tools/build.py:THEMES, FLAVORS`
-- Role → Linux canonical + aliases: `tools/build.py:ROLE_LINUX` (pin canonical; `ew-resize→sb_h_double_arrow`)
-- Archive names: `posys-<flavor>-linux[-<theme>]-<version>.tar.xz`; extras `posys-<edition>-extras-linux-<v>.tar.xz`; meme `posys-<edition>-meme-extras-linux-<v>.tar.xz`
-- Versions: Original assets `v1.5.0`, Improved `v2.0.0`, single release tag `v2.0.0`
-- Extended source files use canonical role stems (`pointer.cur`, `busy.ani`); display filenames are a Windows-phase concern
+- **Roles (17):** `pointer help working busy beam forbidden hand pen alt precise move vertical horizontal diag-nesw diag-nwse pin person`
+- **Themes, flavors, versions, archive names:** defined in `tools/build.py`
+  (`THEMES`, `FLAVORS`, `ROLE_LINUX`) — point there, don't copy lists into docs.
+- **Windows filenames/schemes:** `tools/windows_names.py`; folder + scheme
+  names must stay distinct per flavor so editions install side-by-side.
+- Archive pattern: `posys-<flavor>-<platform>[-<theme>]-<version>.tar.xz|.zip`;
+  extras `posys-<edition>-extras-<platform>-<version>.*`; meme prefix `meme-`.
+- Versions: Original assets `v1.5.0`, Improved `v2.0.0`, one release tag `v2.0.0`.
+
+## Flavor matrix
+
+| Flavor | Artwork | Sizes | Platforms |
+|---|---|---|---|
+| `original` | sources/original | legacy 32–128 (+125&175% buckets) | Linux + Windows |
+| `original-universal` | sources/original | ladder 16–256 (anim. 16–128) | Linux + Windows |
+| `improved` | sources/improved | legacy 32–128 (+buckets) | Linux + Windows |
+| `improved-universal` | sources/improved | ladder 16–256 (anim. 16–128) | Linux + Windows |
+
+Universal flavors exclude bucket themes (`*-125-175`): the dense ladder
+subsumes Posy's combined 125&175% sets. Legacy flavors keep them.
 
 ## Commands
 
 ```sh
-uv run --with pillow python tools/build.py    # full build -> dist/ (88 archives, ~10 min)
-# subsets: --linux-only | --windows-only | --flavors original,improved
-uv run --with pillow python tools/verify.py   # MUST print VERIFY OK
-podman build -f Containerfile -t posys-cursors .
-python3 tools/make_showcase.py          # regen preview grids
-shellcheck -S warning tools/install.sh  # must be clean
-# install smoke test (fake HOME):
+uv run --with pillow python tools/build.py          # all 88 archives (~10 min)
+uv run --with pillow python tools/build.py --linux-only
+uv run --with pillow python tools/build.py --windows-only
+uv run --with pillow python tools/build.py --flavors original,improved
+uv run --with pillow python tools/verify.py         # must print VERIFY OK
+shellcheck -S warning tools/install.sh              # must be clean
+uv run --with pillow python tools/make_showcase.py  # preview grids
+uv run --with pillow python tools/make_banner.py    # README banner
+podman build -f Containerfile -t posys-cursors .    # reproducible build image
+```
+
+Install smoke test (fake HOME):
+
+```sh
 tar -xf dist/posys-improved-universal-linux-v2.0.0.tar.xz -C /tmp/x
 HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 32
 ```
 
-## Task routing
+## Task routing — where to change what
 
 | Task | Touch |
 |---|---|
-| New theme / variant theme | `sources/<edition>/<slug>/` + `build.py:THEMES,FLAVORS` + verify (auto via build tables) |
-| New role | `build.py:ROLE_LINUX` + `verify.py` exceptions + all source themes |
-| Change Linux name/alias | `build.py:ROLE_LINUX` only |
-| Ladder sizes / hotspot scaling | `build.py:STATIC_LADDER, ANIM_LADDER, universal_images()` |
-| Fix a cursor's pixels/hotspot | edition source file only; rebuild; `MERGE.md` if edition-crossing |
-| Add an extra | `sources/extras/<edition>/<role>/<variant>.cur|.ani` (auto-packed) |
-| Meme/wrong-finger content | `sources/extras/meme/...` ONLY — never main extras packs |
-| Docs/showcase | `README.md` (users) / this file (agents) / `docs/showcase/` |
-| Release workflow | `.github/workflows/release.yml` + `Containerfile` |
+| New theme | `sources/<edition>/<slug>/` + `build.py:THEMES,FLAVORS` + `windows_names.py` |
+| New cursor role | `build.py:ROLE_LINUX` + every theme's sources + verify exceptions |
+| Linux name/alias change | `build.py:ROLE_LINUX` only |
+| Windows filename/scheme change | `tools/windows_names.py` (+ inf template if Original) |
+| Ladder sizes, hotspot scaling | `build.py:STATIC_LADDER, ANIM_LADDER, universal_images()` |
+| Fix pixels/hotspot of a cursor | only that edition's source file; follow `MERGE.md` if cross-edition |
+| Add an extra | `sources/extras/<edition>/<role>/<variant>.cur|.ani` (auto-packed both platforms) |
+| Meme/wrong-finger content | `sources/extras/meme/...` only — never main extras packs |
+| Preview images / banner | `tools/make_showcase.py`, `tools/make_banner.py` |
+| Release automation | `.github/workflows/release.yml`, `Containerfile` |
 
-## Pitfalls (non-obvious, will bite)
+## Format & pipeline facts (hard-won)
 
-- `.ani` format: frames live in `LIST fram` → `icon` subchunks; rate = anih jiffies (2 ≈ 33 ms) if no `rate` chunk. `cursorlib` handles it — don't hand-parse.
-- `.cur` frames here are BMP-DIB 32bpp/1bpp (+few PNG), **not** Pillow-friendly ICO — always decode via `cursorlib.decode_frame`.
-- **Strokeless:** `working` is a static `.cur`; `cross.cur` fills *forbidden* per upstream `.inf`; **no pin/person artwork exists** in either edition (`verify.py:MISSING_OK` + original-flavor exception).
-- **Original pin/person:** only Default Left ships them upstream; other Original themes legitimately lack them (verify exception — don't "fix" by inventing).
-- **Universal excludes bucket themes** (`*-125-175`): dense ladder subsumes them; Legacy flavors keep them.
-- **Posy's `.ai`/`.svg` sheet is preview artwork — pixel-validation REJECTED it** for frame gen (diff ratios 0.37–0.98). Files are gitignored/not in repo. Don't wire vectors in without re-validation; raster ladder is the shipped path.
-- Xcursor writer is pixel-identical to win2xcur output (validated) — no win2xcur dependency. Don't reintroduce it.
-- Full build ≈7 min (universal animated ladders dominate). `--flavors` builds a subset; extras/meme packs key off `original`/`improved` inclusion.
-- `install.sh --extra` copies over an *installed* theme; wrong-theme errors exit 1 by design.
+- `.cur` frames are BMP-DIB 32bpp/1bpp (+ a few PNG) — decode via
+  `cursorlib.decode_frame`, never assume Pillow ICO handling.
+- `.ani` frames live in `LIST fram` → `icon` subchunks; frame rate comes
+  from the `rate` chunk or anih jiffies (2 ≈ 33 ms). `cursorlib` handles both.
+- Xcursor writer output is pixel-identical to win2xcur (validated) — no external converter needed.
+- Legacy Windows files are byte copies of sources (BMP, XP-era compatible).
+  Universal Windows rebuilds with BMP frames <192px and PNG frames ≥192px
+  (`cursorlib.write_cur(png_threshold=192)`), Vista+ for the large frames.
+- Original Windows uses verbatim upstream `_install.inf` templates committed
+  in `sources/original/<slug>/` (CRLF preserved via `.gitattributes`).
+  Improved infs are generated by `build_windows.improved_inf()`.
+  Universal variants reuse the same inf with scheme renamed `+ " (Universal DPI)"`.
+- Posy's vector sheet (`.ai`/`.svg`, not in this repo) is preview artwork:
+  pixel-validation rejected it for frame generation. Do not wire vectors
+  in without re-running that validation. Raster ladder is the shipped path.
+- No Windows machine exists in CI: Windows correctness is structural
+  (templates byte-faithful, verify checks inf refs/formats/ladders). Say so in release notes.
 
-## Release checklist
+## Known exceptions (do not "fix")
 
-1. `uv run --with pillow python tools/build.py && uv run --with pillow python tools/verify.py` → VERIFY OK (88 archives)
-2. Smoke-install from all-in-one + one per-theme archive (fake HOME)
-3. Maintainer approval → `git tag v2.0.0` → workflow uploads `dist/*.tar.xz` + `dist/*.zip`
-4. Release notes: group by flavor (Original v1.5.0 assets / Improved v2.0.0 / extras / meme)
-5. Windows: Original uses verbatim upstream `.inf` templates in `sources/original/<slug>/_install.inf`; Improved infs are generated by `build_windows.improved_inf()`. Universal = same infs (scheme renamed + " (Universal DPI)"). Legacy Windows files are byte copies (BMP, XP-era); Universal rebuilds with PNG frames ≥192px (Vista+) and BMP below (see `cursorlib.write_cur(png_threshold=192)`). No Windows machine in CI — structural verify only; say so in release notes.
+- **Strokeless:** `working` is a static `.cur`; upstream `cross.cur` fills
+  the *forbidden* role; no pin/person artwork exists in either edition.
+- **Original pin/person:** only Default Left ships them upstream; other
+  Original themes legitimately lack them (verify exception).
+- **Bucket themes** (`default-125-175`, `black-125-175`,
+  `black-point-outside-125-175`) exist only in Legacy flavors.
+- **`linux/custom`** from the pre-restructure tree was a one-off build —
+  superseded by extras variants, intentionally not carried over.
+
+## Release process
+
+1. Full build + `verify.py` → `VERIFY OK` (88 archives), smoke-install tests pass.
+2. Maintainer approval → `git tag v2.0.0`.
+3. Workflow builds the container and uploads `dist/*.tar.xz` + `dist/*.zip`.
+4. Release notes group assets by edition/flavor, with the Windows structural-verification caveat.
 
 ## Working agreements
 
-- Split large tasks by folder/file ownership; a coordinating reviewer checks each phase gate before commit.
+- Split large tasks by folder/file ownership; a coordinating reviewer checks each gate before commit.
 - Retry transient tool/provider failures a few times before escalating; report persistent blockers with exact errors.
 
 ## Done definition
 
-`verify.py` OK · shellcheck clean · install smoke test passes · atomic commit(s) · `git status` clean · no merge/tag without approval.
+Verify OK · shellcheck clean · install smoke test passes · atomic commit(s) · clean `git status` · no merge/tag without approval.
