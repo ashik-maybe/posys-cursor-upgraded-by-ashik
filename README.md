@@ -1,4 +1,4 @@
-<img alt="Posy's Cursor Improved by ash" src="./docs/showcase/banner.png" width="100%">
+<img alt="Posy's Cursor Upgraded by ash" src="./docs/showcase/banner.png" width="100%">
 
 # Posy's Cursors — Ultimate Edition
 
