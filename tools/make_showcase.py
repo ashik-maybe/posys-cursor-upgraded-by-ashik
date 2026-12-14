@@ -88,13 +88,14 @@ def find_role_file(theme_dir, role):
     return None
 
 
-def make_grid(theme, theme_dir):
-    cells = []
-    for role in ROLE_ORDER:
-        path = find_role_file(theme_dir, role)
-        if path is None:
-            continue
-        cells.append((role, load_role_image(path)))
+def make_grid(theme, theme_dir, cells=None):
+    if cells is None:
+        cells = []
+        for role in ROLE_ORDER:
+            path = find_role_file(theme_dir, role)
+            if path is None:
+                continue
+            cells.append((role, load_role_image(path)))
     if not cells:
         raise ValueError(f"no role cursors found in {theme_dir}")
 
@@ -129,16 +130,46 @@ def make_grid(theme, theme_dir):
         tile_y = y + (CELL_H - LABEL_H - CURSOR_BOX) // 2
         canvas.paste(tile.convert("RGB"), (tile_x, tile_y))
 
-        label_w = draw.textlength(role, font=font)
+        label_font = font
+        if draw.textlength(role, font=font) > CELL_W - 10:
+            try:
+                label_font = ImageFont.load_default(size=10)
+            except TypeError:
+                label_font = font
+        label_w = draw.textlength(role, font=label_font)
         label_x = x + (CELL_W - label_w) / 2
         label_y = y + CELL_H - LABEL_H - 4
-        draw.text((label_x, label_y), role, font=font, fill=LABEL_COLOR)
+        draw.text((label_x, label_y), role, font=label_font, fill=LABEL_COLOR)
 
     return canvas
 
 
+def make_meme_grids():
+    """Opt-in 'wrong finger' novelty previews: meme-<edition>.png."""
+    meme_root = ROOT / "sources" / "extras" / "meme"
+    for edition in ("original", "improved"):
+        base = meme_root / edition
+        if not base.is_dir():
+            continue
+        cells = []
+        for role_dir in sorted(p for p in base.iterdir() if p.is_dir()):
+            for p in sorted(role_dir.glob("*.cur")):
+                label = p.stem
+                prefix = role_dir.name + "-"
+                if label.startswith(prefix):
+                    label = label[len(prefix):]
+                cells.append((f"{role_dir.name}: {label}", load_role_image(p)))
+        if not cells:
+            continue
+        image = make_grid(f"meme-{edition} (opt-in)", base, cells=cells)
+        out_path = OUT_DIR / f"meme-{edition}.png"
+        image.save(out_path)
+        print(f"wrote {out_path.relative_to(ROOT)} ({image.width}x{image.height})")
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    make_meme_grids()
     for theme in THEMES:
         theme_dir = SRC_DIR / theme
         if not theme_dir.is_dir():
