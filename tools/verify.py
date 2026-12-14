@@ -40,7 +40,78 @@ def expected_archives():
     names.append("posys-improved-extras-linux-v2.0.0.tar.xz")
     names.append("posys-original-meme-extras-linux-v1.5.0.tar.xz")
     names.append("posys-improved-meme-extras-linux-v2.0.0.tar.xz")
+    for flavor_name, flavor in B.FLAVORS.items():
+        v = flavor["version"]
+        names.append(f"posys-{flavor_name}-windows-{v}.zip")
+        for slug in flavor["themes"]:
+            names.append(f"posys-{flavor_name}-windows-{slug}-{v}.zip")
+    names.append("posys-original-extras-windows-v1.5.0.zip")
+    names.append("posys-improved-extras-windows-v2.0.0.zip")
+    names.append("posys-original-meme-extras-windows-v1.5.0.zip")
+    names.append("posys-improved-meme-extras-windows-v2.0.0.zip")
     return names
+
+
+def check_windows_archive(path, flavor_name):
+    import re
+    import zipfile
+
+    from cursorlib import parse_ani, parse_cur
+
+    errors = []
+    flavor = B.FLAVORS.get(flavor_name) if flavor_name else None
+    with zipfile.ZipFile(path) as zf:
+        names = zf.namelist()
+        if "extras" in path.name or "meme" in path.name:
+            if not any(n.endswith("_manual install info.txt") for n in names):
+                errors.append("manual install info missing")
+            if not any(n.lower().endswith((".cur", ".ani")) for n in names):
+                errors.append("no cursor files")
+            return errors
+        folders = {}
+        for n in names:
+            folder = n.split("/")[0]
+            folders.setdefault(folder, []).append(n)
+        for folder, members in folders.items():
+            if folder == "Extras":
+                continue
+            infs = [m for m in members if m.endswith("_install.inf")]
+            if not infs:
+                errors.append(f"{folder}: _install.inf missing")
+                continue
+            inf_txt = zf.read(infs[0]).decode("cp1252", errors="replace")
+            refs = re.findall(r'=\s*"([^"]+\.(?:cur|ani))"', inf_txt, re.I)
+            basenames = {m.rsplit("/", 1)[-1] for m in members}
+            for r in refs:
+                if r not in basenames:
+                    errors.append(f"{folder}: inf references missing file {r}")
+            curs = [m for m in members if m.lower().endswith((".cur", ".ani"))]
+            if len(curs) < 15:
+                errors.append(f"{folder}: only {len(curs)} cursor files (<15)")
+            for m in curs:
+                data = zf.read(m)
+                try:
+                    if m.lower().endswith(".cur"):
+                        sizes = {f["size"] for f in parse_cur(data)}
+                        if flavor and flavor["ladder"]:
+                            if sizes != set(B.STATIC_LADDER):
+                                errors.append(f"{m}: universal sizes {sorted(sizes)}")
+                        elif flavor:
+                            if not sizes.issubset({32, 48, 64, 96, 128}):
+                                errors.append(f"{m}: legacy sizes {sorted(sizes)}")
+                    else:
+                        frame_curs, _rates = parse_ani(data)
+                        if not frame_curs:
+                            errors.append(f"{m}: no ani frames")
+                        elif flavor and flavor["ladder"]:
+                            sizes = {f["size"] for f in parse_cur(frame_curs[0])}
+                            if sizes != set(B.ANIM_LADDER):
+                                errors.append(
+                                    f"{m}: universal ani sizes {sorted(sizes)}"
+                                )
+                except Exception as e:
+                    errors.append(f"{m}: parse failed: {e}")
+    return errors
 
 
 def check_archive(path, flavor_name):
@@ -123,7 +194,12 @@ def main():
     dist = ROOT / "dist"
     expected = expected_archives()
     all_errors = []
-    present = sorted(p.name for p in dist.glob("*.tar.xz")) if dist.exists() else []
+    present = (
+        sorted(p.name for p in dist.glob("*.tar.xz"))
+        + sorted(p.name for p in dist.glob("*.zip"))
+        if dist.exists()
+        else []
+    )
     missing = [n for n in expected if n not in present]
     extra = [n for n in present if n not in expected]
     if missing:
@@ -138,7 +214,14 @@ def main():
         for f in B.FLAVORS:
             if name.startswith(f"posys-{f}-linux"):
                 flavor_name = f
-        errs = check_archive(path, flavor_name)
+        if name.endswith(".zip"):
+            wflavor = None
+            for f in B.FLAVORS:
+                if name.startswith(f"posys-{f}-windows"):
+                    wflavor = f
+            errs = check_windows_archive(path, wflavor)
+        else:
+            errs = check_archive(path, flavor_name)
         all_errors += [f"{name}: {e}" for e in errs]
     if all_errors:
         print("VERIFY FAILED:")

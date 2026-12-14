@@ -186,7 +186,9 @@ def legacy_images(path, role):
 
 def universal_images(path, role, flavor_src, theme_slug):
     """Full DPI ladder images for one role file."""
-    ladder = ANIM_LADDER if role in ANIMATED_ROLES else STATIC_LADDER
+    # Ladder follows file type: animated sources cap at 128 (file size),
+    # static .cur sources (incl. strokeless working) get the full ladder.
+    ladder = ANIM_LADDER if path.suffix.lower() == ".ani" else STATIC_LADDER
     data = path.read_bytes()
     # vector-rendered frames (validated at build time) take precedence for
     # static roles of the default theme when present.
