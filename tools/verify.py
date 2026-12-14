@@ -36,19 +36,17 @@ def expected_archives():
         names.append(f"posys-{flavor_name}-linux-{v}.tar.xz")
         for slug in flavor["themes"]:
             names.append(f"posys-{flavor_name}-linux-{slug}-{v}.tar.xz")
-    names.append("posys-original-extras-linux-v1.5.0.tar.xz")
-    names.append("posys-improved-extras-linux-v2.0.0.tar.xz")
-    names.append("posys-original-meme-extras-linux-v1.5.0.tar.xz")
-    names.append("posys-improved-meme-extras-linux-v2.0.0.tar.xz")
+    for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
+        names.append(f"posys-{_ed}-extras-linux-{_v}.tar.xz")
+        names.append(f"posys-{_ed}-meme-extras-linux-{_v}.tar.xz")
     for flavor_name, flavor in B.FLAVORS.items():
         v = flavor["version"]
         names.append(f"posys-{flavor_name}-windows-{v}.zip")
         for slug in flavor["themes"]:
             names.append(f"posys-{flavor_name}-windows-{slug}-{v}.zip")
-    names.append("posys-original-extras-windows-v1.5.0.zip")
-    names.append("posys-improved-extras-windows-v2.0.0.zip")
-    names.append("posys-original-meme-extras-windows-v1.5.0.zip")
-    names.append("posys-improved-meme-extras-windows-v2.0.0.zip")
+    for _ed, _v in (("original", "v1.5.0"), ("improved", "v2.0.0"), ("upgraded", "v2.1.0")):
+        names.append(f"posys-{_ed}-extras-windows-{_v}.zip")
+        names.append(f"posys-{_ed}-meme-extras-windows-{_v}.zip")
     return names
 
 
