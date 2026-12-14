@@ -259,12 +259,10 @@ def write_xcursor(images):
     for im, hot, delay in images:
         w, h = im.size
         toc += struct.pack("<III", 0xFFFD0002, w, offset)
-        px = im.convert("RGBA").tobytes()
-        # to ARGB uint32 LE (bytes B,G,R,A per pixel)
-        argb = bytearray(len(px))
-        for i in range(0, len(px), 4):
-            r, g, b, a = px[i], px[i + 1], px[i + 2], px[i + 3]
-            argb[i : i + 4] = bytes((b, g, r, a))
+        # to ARGB uint32 LE (bytes B,G,R,A per pixel) via channel merge
+        rgba = im.convert("RGBA")
+        b_ch, g_ch, r_ch, a_ch = rgba.split()
+        argb = Image.merge("RGBA", (b_ch, g_ch, r_ch, a_ch)).tobytes()
         chunk_head = struct.pack(
             "<9I", 36, 0xFFFD0002, w, 1, w, h, hot[0], hot[1], delay
         )

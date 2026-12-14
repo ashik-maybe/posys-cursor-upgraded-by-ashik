@@ -286,18 +286,18 @@ def add_file_to_tar(tf, arcname, data, mode=0o644):
     tf.addfile(ti, io.BytesIO(data))
 
 
-def build_extras_pack(tf, edition, flavor_name, version):
-    """Extras override pack: extras/<category>/<variant>/<canonical> + README."""
-    src = ROOT / "sources" / "extras" / edition
+def build_extras_pack(tf, edition, flavor_name, version, src=None, title=None, note=""):
+    """Extras override pack: extras/<role>/<variant>/<canonical> + README."""
+    src = src or (ROOT / "sources" / "extras" / edition)
     if not src.exists():
         return
     install_sh = (ROOT / "tools" / "install.sh").read_bytes()
     add_file_to_tar(tf, "install.sh", install_sh, 0o755)
     readme = (
-        f"Posy's Cursor — {edition.capitalize()} Extras ({version})\n"
+        f"Posy's Cursor — {title or edition.capitalize() + ' Extras'} ({version})\n"
         "Single-cursor replacements. Install a theme first (see the theme\n"
-        "archives), then run:  ./install.sh --extra <category>/<variant>\n"
-        "which copies the replacement over the installed theme's cursor.\n"
+        "archives), then run:  ./install.sh --extra <role>/<variant>\n"
+        "which copies the replacement over the installed theme's cursor.\n" + note
     ).encode()
     add_file_to_tar(tf, "README.txt", readme)
     for path in sorted(src.rglob("*")):
@@ -372,6 +372,30 @@ def main():
         arc = out / f"posys-{edition}-extras-linux-{version}.tar.xz"
         with tarfile.open(arc, "w:xz") as tf:
             build_extras_pack(tf, edition, edition, version)
+        built.append(arc)
+        print("built", arc.name)
+    # meme packs: opt-in wrong-finger novelties, kept out of the main extras
+    for edition, version in (("original", "v1.5.0"), ("improved", "v2.0.0")):
+        if edition == "original" and "original" not in wanted:
+            continue
+        if edition == "improved" and "improved" not in wanted:
+            continue
+        arc = out / f"posys-{edition}-meme-extras-linux-{version}.tar.xz"
+        note = (
+            'NOTE: this is an opt-in novelty pack ("wrong finger" cursors\n'
+            "from the upstream/wrinkdater extras). It is intentionally not\n"
+            "part of the main extras packs.\n"
+        )
+        with tarfile.open(arc, "w:xz") as tf:
+            build_extras_pack(
+                tf,
+                edition,
+                edition,
+                version,
+                src=ROOT / "sources" / "extras" / "meme" / edition,
+                title=f"{edition.capitalize()} Meme Extras (opt-in)",
+                note=note,
+            )
         built.append(arc)
         print("built", arc.name)
     print(f"total archives: {len(built)}")

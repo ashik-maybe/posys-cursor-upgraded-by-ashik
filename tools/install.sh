@@ -52,7 +52,7 @@ while [ $# -gt 0 ]; do
 	esac
 done
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 ICON_DIR="$HOME/.icons"
 XDG_ICON_DIR="$HOME/.local/share/icons"
 
@@ -72,7 +72,10 @@ install_theme() {
 	theme_dir="$1"
 	name=$(basename "$theme_dir")
 	mkdir -p "$ICON_DIR" "$XDG_ICON_DIR"
-	rm -rf "$ICON_DIR/$name" "$XDG_ICON_DIR/$name"
+	case "$name" in
+	    ""|/*|*/*) echo "invalid theme name: $name" >&2; exit 1 ;;
+	esac
+	rm -rf "${ICON_DIR:?}/$name" "${XDG_ICON_DIR:?}/$name"
 	cp -r "$theme_dir" "$ICON_DIR/$name"
 	cp -r "$theme_dir" "$XDG_ICON_DIR/$name"
 
@@ -114,7 +117,7 @@ install_extra() {
 	theme_name="$THEME_OVERRIDE"
 	if [ -z "$theme_name" ]; then
 		# default: the most recently installed posy theme in ~/.icons, else 'default'
-		theme_name=$(ls -t "$ICON_DIR" 2>/dev/null | grep '^posy-' | head -n1 || true)
+		theme_name=$(find "$ICON_DIR" -maxdepth 1 -name 'posy-*' -printf '%T@ %f\n' 2>/dev/null | sort -nr | head -n1 | cut -d' ' -f2- || true)
 		[ -z "$theme_name" ] && theme_name="$THEME"
 		[ -z "$theme_name" ] && theme_name="default"
 	fi

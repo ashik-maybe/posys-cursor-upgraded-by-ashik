@@ -38,6 +38,8 @@ def expected_archives():
             names.append(f"posys-{flavor_name}-linux-{slug}-{v}.tar.xz")
     names.append("posys-original-extras-linux-v1.5.0.tar.xz")
     names.append("posys-improved-extras-linux-v2.0.0.tar.xz")
+    names.append("posys-original-meme-extras-linux-v1.5.0.tar.xz")
+    names.append("posys-improved-meme-extras-linux-v2.0.0.tar.xz")
     return names
 
 
@@ -76,13 +78,22 @@ def check_archive(path, flavor_name):
                 if canonical not in present:
                     if role in B.MISSING_OK.get(s, set()):
                         continue
+                    # Upstream Original schemes (except Default Left) ship
+                    # no pin/person artwork; Improved integrates them.
+                    if (
+                        flavor_name
+                        and flavor_name.startswith("original")
+                        and s != "default-left"
+                        and role in ("pin", "person")
+                    ):
+                        continue
                     errors.append(
                         f"{tdir}: missing canonical {canonical} (role {role})"
                     )
                 # symlink resolution
                 for alias in aliases:
                     m = members.get(prefix + alias)
-                    if m is not None and m.issymlink():
+                    if m is not None and m.issym():
                         target = prefix + m.linkname
                         if target not in names:
                             errors.append(
