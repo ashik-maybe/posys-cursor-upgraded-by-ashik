@@ -122,12 +122,12 @@ people; the Legacy sets below are for exact-authenticity setups.
 
 ### Which edition is for me?
 
-| | **Original** | **Improved** |
-|---|---|---|
-| Artwork | Posy's v1.5 exactly as shipped (tailed pointer, his hotspots) | Tail-less pointers, corrected hotspots & colors, outline-style alt/forbidden/help, black-filled hand/move in Black schemes, pin/person roles in every scheme |
-| Choose when | You want the authentic upstream set | You want the refined set (most people) |
-
-| Sizes | **Legacy** keeps the original 32–128 px frames (+ 125&175% sets) | **Universal** rebuilds every cursor at 16–256 px — crisp at any resolution, fractional scaling, and cursor-size setting |
+| Flavor | Artwork | Sizes | Pick when |
+|---|---|---|---|
+| **Original** | Posy's v1.5 exactly as shipped (tailed pointer, his hotspots) | Legacy 32–128 px (+ 125&175% sets) | You want the authentic upstream set |
+| **Original Universal** | Same Posy artwork | Universal ladder 16–256 px | Purist + crisp at any DPI |
+| **Improved** | Wrinkdater rebased on v1.5: tail-less pointers, corrected hotspots & colors, outline-style alt/forbidden/help, black-filled hand/move in Black schemes, pin/person in every scheme | Legacy 32–128 px (+ 125&175% sets) | You want the refined set at classic sizes |
+| **Improved Universal** ⭐ | Same Improved artwork | Universal ladder 16–256 px | Most people — refined *and* crisp at any size |
 
 ## 🚀 Quick start (Linux)
 
