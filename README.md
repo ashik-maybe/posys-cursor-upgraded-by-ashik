@@ -1,101 +1,143 @@
-<img alt="Posys Cursors Improved by wrinkdater" src="./docs/showcase/Posys Cursors Improved by wrinkdater.png" />
+<img alt="Posys Cursors Improved by wrinkdater" src="./docs/showcase/Posys Cursors Improved by wrinkdater.png" width="100%">
 
 # Posy's Cursors — Ultimate Edition
 
-The complete Posy's Cursor collection by **Posy (Michiel de Boer)**, with the
-**wrinkdater Improved** lineage rebased onto the latest upstream release
-(**v1.5**, 2026-10-06), plus universal DPI scaling so every theme looks right
-at any screen resolution and cursor size.
+Hand-drawn cursors by **Posy (Michiel de Boer)**, kept complete: his latest
+upstream release (**v1.5**, 2026-10-06), the **wrinkdater Improved** lineage
+rebased on top of it, and a **universal DPI ladder** so every theme stays
+crisp at any screen resolution and cursor size — on Linux today, Windows
+packaging coming in a later release.
 
 > *I am not responsible if anything happens to software or hardware.*
-> Cursors and installers are backwards compatible from WinXP to Win11.
 
-## Download (Linux)
+## 👀 See them
 
-From the [GitHub Releases](../../releases) page — pick your flavor and theme.
-Every highlight below the all-in-one row is also available as a single-theme
-archive named `posys-<flavor>-linux-<theme>-<version>.tar.xz`.
+Complete preview grids for every Improved theme are in
+[`docs/showcase/generated/`](docs/showcase/generated/):
 
-| Flavor | All-in-one archive | Themes |
+| Theme | Preview |
+|---|---|
+| Default | ![Default](docs/showcase/generated/default.png) |
+| Black | ![Black](docs/showcase/generated/black.png) |
+| Mono | ![Mono](docs/showcase/generated/mono.png) |
+| Mono Black | ![Mono Black](docs/showcase/generated/mono-black.png) |
+| Strokeless | ![Strokeless](docs/showcase/generated/strokeless.png) |
+| Default Left | ![Default Left](docs/showcase/generated/default-left.png) |
+| Black Point Outside | ![Black Point Outside](docs/showcase/generated/black-point-outside.png) |
+| Mono Black Point Outside | ![Mono Black Point Outside](docs/showcase/generated/mono-black-point-outside.png) |
+
+Classic wrinkdater-era showcase images: [`docs/showcase/`](docs/showcase/).
+
+**Theme guide:**
+
+- **Default** — white fill, dark outline; the original look.
+- **Black** — black fill for dark wallpapers.
+- **Mono / Mono Black** — monochrome glyphs (no color accents in busy/working).
+- **Strokeless** — borderless, extra-smooth; orange working, blue link.
+- **Default Left** — mirrored for left-handed users (by Neil Munck).
+- **Black Point Outside** — click-point on the tip of the white outline
+  (for the geeks, as Posy says).
+- **125&175% scales** (Legacy flavors only) — Posy's pre-sized sets that
+  correct Windows' fractional-scaling cursor sizes.
+
+## ⬇️ Download (Linux)
+
+**Start here:** [`posys-improved-universal-linux-v2.0.0.tar.xz`](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz)
+— Improved artwork + full DPI ladder, all 8 themes + extras in one file.
+
+| Flavor | All-in-one | Also available |
 |---|---|---|
-| **Original** (Posy v1.5, pristine) | `posys-original-linux-v1.5.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside, default-125-175, black-125-175, black-point-outside-125-175 |
-| **Original Universal** (Posy v1.5 + DPI ladder) | `posys-original-universal-linux-v1.5.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside |
-| **Improved** (wrinkdater, legacy sizes) | `posys-improved-linux-v2.0.0.tar.xz` | all Original themes + mono-black-point-outside |
-| **Improved Universal** (wrinkdater + DPI ladder) | `posys-improved-universal-linux-v2.0.0.tar.xz` | default, black, mono, mono-black, strokeless, default-left, black-point-outside, mono-black-point-outside |
+| Improved Universal ⭐ | [⬇ improved-universal v2.0.0](../../releases/download/v2.0.0/posys-improved-universal-linux-v2.0.0.tar.xz) | per-theme ×8 |
+| Original Universal | [⬇ original-universal v1.5.0](../../releases/download/v2.0.0/posys-original-universal-linux-v1.5.0.tar.xz) | per-theme ×7 |
+| Improved (legacy sizes) | [⬇ improved v2.0.0](../../releases/download/v2.0.0/posys-improved-linux-v2.0.0.tar.xz) | per-theme ×11 |
+| Original (pristine) | [⬇ original v1.5.0](../../releases/download/v2.0.0/posys-original-linux-v1.5.0.tar.xz) | per-theme ×10 |
+| Extras packs | [⬇ original extras](../../releases/download/v2.0.0/posys-original-extras-linux-v1.5.0.tar.xz) · [⬇ improved extras](../../releases/download/v2.0.0/posys-improved-extras-linux-v2.0.0.tar.xz) | — |
+| Meme pack (opt-in novelty) | [⬇ original meme](../../releases/download/v2.0.0/posys-original-meme-extras-linux-v1.5.0.tar.xz) · [⬇ improved meme](../../releases/download/v2.0.0/posys-improved-meme-extras-linux-v2.0.0.tar.xz) | — |
 
-Extras packs: `posys-original-extras-linux-v1.5.0.tar.xz` (Posy's extras) and
-`posys-improved-extras-linux-v2.0.0.tar.xz` (union of both authors' extras:
-tailed/notail pointers, beam & precise variants, skin-tone hands,
-pin/person variants, Max-128 animations).
+<details>
+<summary>All 44 release assets</summary>
 
-Opt-in novelty pack (kept separate from the extras above):
-`posys-original-meme-extras-linux-v1.5.0.tar.xz` /
-`posys-improved-meme-extras-linux-v2.0.0.tar.xz` — the "wrong finger"
-hand/pin/person novelty cursors from both authors' extras.
+Per-theme archives follow `posys-<flavor>-linux-<theme>-<version>.tar.xz`
+(e.g. `posys-improved-universal-linux-black-v2.0.0.tar.xz`). Full list:
 
-Windows archives are planned for a later release; the source trees in
-`sources/` are already Windows-ready.
+- **Original v1.5.0** — all-in-one + default, black, mono, mono-black,
+  strokeless, default-left, black-point-outside, default-125-175,
+  black-125-175, black-point-outside-125-175
+- **Original Universal v1.5.0** — all-in-one + default, black, mono,
+  mono-black, strokeless, default-left, black-point-outside
+- **Improved v2.0.0** — all-in-one + the 10 Original themes +
+  mono-black-point-outside
+- **Improved Universal v2.0.0** — all-in-one + default, black, mono,
+  mono-black, strokeless, default-left, black-point-outside,
+  mono-black-point-outside
+- **Extras** — `posys-original-extras-linux-v1.5.0.tar.xz`,
+  `posys-improved-extras-linux-v2.0.0.tar.xz`
+- **Meme (opt-in)** — `posys-original-meme-extras-linux-v1.5.0.tar.xz`,
+  `posys-improved-meme-extras-linux-v2.0.0.tar.xz`
 
-### Which flavor should I pick?
+Browse/download everything from the [v2.0.0 release](../../releases/tag/v2.0.0) page.
 
-- **Original** — exactly what Posy ships, untouched. Choose this for authenticity.
-- **Original Universal** — same artwork, but built at 16–256 px so fractional
-  scaling (125/150/175%) and any Linux cursor size (16–64+) stays crisp.
-- **Improved** — tail-less pointers, corrected hotspots & colors, extra
-  pin/person roles — the wrinkdater improvements, on the v1.5 base.
-- **Improved Universal** — Improved artwork **and** the full DPI ladder. ← start here
+</details>
 
-## Install (Linux)
+### Which edition is for me?
+
+| | **Original** | **Improved** |
+|---|---|---|
+| Artwork | Posy's v1.5 exactly as shipped (tailed pointer, his hotspots) | Tail-less pointers, corrected hotspots & colors, outline-style alt/forbidden/help, black-filled hand/move in Black schemes, pin/person roles in every scheme |
+| Choose when | You want the authentic upstream set | You want the refined set (most people) |
+
+| Sizes | **Legacy** keeps the original 32–128 px frames (+ 125&175% sets) | **Universal** rebuilds every cursor at 16–256 px — crisp at any resolution, fractional scaling, and cursor-size setting |
+
+## 🚀 Quick start (Linux)
 
 ```sh
 tar -xf posys-improved-universal-linux-v2.0.0.tar.xz
 ./install.sh posy-improved-universal-default --size 32
 ```
 
-`install.sh` handles X11 and Wayland (GNOME, KDE, wlroots, XWayland,
-Flatpak) and is idempotent — re-running replaces its config lines instead
-of appending duplicates.
-
-Extras, after installing a theme:
+That's it — the installer covers GNOME, KDE, wlroots/Wayland, XWayland
+and Flatpak, and re-running it *replaces* its config lines instead of
+duplicating them. For a full effect in every session also add:
 
 ```sh
+export XCURSOR_THEME=posy-improved-universal-default
+export XCURSOR_SIZE=32
+```
+
+**Extras** (after installing a theme):
+
+```sh
+tar -xf posys-improved-extras-linux-v2.0.0.tar.xz
 ./install.sh --extra beam/beam-free-center
 ```
 
-DPI/size guide: 1080p ≈ 24, 1440p ≈ 32, 4K ≈ 48; with fractional scaling
-the Universal themes serve every size exactly (16–256 px embedded).
+**Pick a size:** 1080p ≈ 24 · 1440p ≈ 32 · 4K ≈ 48 · huge displays /
+accessibility ≈ 64+. Universal themes embed exact frames for all of these.
 
-## The DPI story
+## ❓ FAQ
 
-Stock cursor files embed only 32/48/64/96/128 px frames, so small sizes
-(16–24) get downscaled blur and fractional scaling lands between frames.
-The **Universal** flavors rebuild every cursor as a dense ladder
-(16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256;
-animated to 128) derived from Posy's largest frames with per-size
-hotspot scaling — one theme for any display. Posy's vector sheet
-(`.ai`/`.svg` from michieldb.nl) was evaluated for exact-size rendering
-and rejected by pixel validation (it is preview artwork, not production
-frames), so all sizes derive from his raster frames — see `MERGE.md`.
+**Cursor looks blurry / wrong size?** You're probably on a Legacy theme
+where your size falls between frames. Switch to the Universal flavor.
 
-## Building
+**Can I install both editions?** Yes — theme directory names are distinct
+(`posy-original-*` vs `posy-improved-*`), so you can switch in your DE
+settings anytime.
 
-```sh
-podman build -t posys-cursors -f Containerfile .
-podman run --rm -v "$PWD/dist:/app/dist" posys-cursors
-# or locally:  pip install Pillow && python3 tools/build.py
-python3 tools/verify.py
-```
+**Uninstall?** Delete `~/.icons/posy-*` (and `~/.local/share/icons/posy-*`),
+then re-select your previous theme in settings.
+
+**Windows?** Archives are planned for a later release (Phase 10);
+the artwork in `sources/` is ready. Watch the repo to get notified.
 
 ## Credits & license
 
-- Original design/artwork: **Posy (Michiel de Boer)** — michieldb.nl/other/cursors
-- Improved lineage: **wrinkdater** (hotspots, pin/person roles, recolors,
-  tail removal, Mono Black Point Outside, extras) — rebased on v1.5 here
-- Left-handed mirroring: **Neil Munck** · Unintrusive beam: **Jens-3302**
-- Linux ports, DPI ladder, packaging: this repository (`CHANGELOG.md`)
+- Original design & artwork: **Posy (Michiel de Boer)** — [michieldb.nl/other/cursors](http://www.michieldb.nl/other/cursors/)
+- Improved lineage: **wrinkdater** — hotspots, pin/person roles, recolors,
+  Mono Black Point Outside, extras (full merge record in [`MERGE.md`](MERGE.md))
+- Left-handed theme: **Neil Munck** · Unintrusive beam: **Jens-3302**
+- Linux ports, DPI ladder, packaging: this repository — see [`CHANGELOG.md`](CHANGELOG.md)
 
-License: **[Attribution-NonCommercial (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.en)**
-— free to use, change and distribute for non-commercial use. See `LICENSE`.
-
-Showcase images: [`docs/showcase/`](docs/showcase/) ·
-Merge decisions: [`MERGE.md`](MERGE.md) · History: [`CHANGELOG.md`](CHANGELOG.md)
+License: **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.en)**
+(Attribution-NonCommercial) — free to use, change and distribute for
+non-commercial use. See [`LICENSE`](LICENSE). Contributors working on the
+codebase: start with [`AGENTS.md`](AGENTS.md).
