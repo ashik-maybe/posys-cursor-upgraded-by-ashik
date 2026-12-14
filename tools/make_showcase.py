@@ -157,7 +157,7 @@ def make_meme_grids():
                 label = p.stem
                 prefix = role_dir.name + "-"
                 if label.startswith(prefix):
-                    label = label[len(prefix):]
+                    label = label[len(prefix) :]
                 cells.append((f"{role_dir.name}: {label}", load_role_image(p)))
         if not cells:
             continue
@@ -167,9 +167,32 @@ def make_meme_grids():
         print(f"wrote {out_path.relative_to(ROOT)} ({image.width}x{image.height})")
 
 
+ORIGINAL_THEMES = [
+    "default",
+    "black",
+    "mono",
+    "mono-black",
+    "strokeless",
+    "default-left",
+    "black-point-outside",
+    "default-125-175",
+    "black-125-175",
+    "black-point-outside-125-175",
+]
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     make_meme_grids()
+    for theme in ORIGINAL_THEMES:
+        theme_dir = ROOT / "sources" / "original" / theme
+        if not theme_dir.is_dir():
+            print(f"WARNING: missing theme dir {theme_dir}", file=sys.stderr)
+            continue
+        image = make_grid(f"original-{theme}", theme_dir)
+        out_path = OUT_DIR / f"original-{theme}.png"
+        image.save(out_path)
+        print(f"wrote {out_path.relative_to(ROOT)} ({image.width}x{image.height})")
     for theme in THEMES:
         theme_dir = SRC_DIR / theme
         if not theme_dir.is_dir():
