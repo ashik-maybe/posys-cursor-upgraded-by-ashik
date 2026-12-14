@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/showcase/banner.png — the README hero banner.
 
-Title 'Posy's Cursor / Upgraded by ash' over a dark backdrop, with a
+Title 'Posy's Cursor / Upgraded by ashik' over a dark backdrop, with a
 tile row of signature cursors (pointer/hand/hourglass) from several
 Improved themes. Font: Liberation Sans (system), bold for the title.
 """
@@ -47,10 +47,10 @@ def main():
     sub = ImageFont.truetype(SUB_FONT, 34)
     x = 80
     draw.text((x, 70), "Posy's Cursor", font=title1, fill=(245, 247, 250, 255))
-    draw.text((x, 195), "Upgraded by ash", font=title2, fill=ACCENT + (255,))
+    draw.text((x, 195), "Upgraded by ashik", font=title2, fill=ACCENT + (255,))
     draw.text(
         (x, 318),
-        "Original by Posy  ·  Improved by wrinkdater  ·  Upgraded by ash",
+        "Original by Posy  ·  Improved by wrinkdater  ·  Upgraded by ashik",
         font=sub,
         fill=(188, 198, 210, 255),
     )

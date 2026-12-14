@@ -156,7 +156,7 @@ FLAVORS = {
         version="v2.1.0",
         ladder=False,
         bucket_ok=True,
-        display="Posy's Cursor Upgraded by ash",
+        display="Posy's Cursor Upgraded by ashik",
         themes=[
             "default",
             "black",
@@ -176,7 +176,7 @@ FLAVORS = {
         version="v2.1.0",
         ladder=True,
         bucket_ok=True,
-        display="Posy's Cursor Upgraded by ash Universal",
+        display="Posy's Cursor Upgraded by ashik Universal",
         themes=[
             "default",
             "black",
@@ -378,6 +378,91 @@ def build_extras_pack(tf, edition, flavor_name, version, src=None, title=None, n
             tf.addfile(ti)
 
 
+def meme_variant_path(edition, slug, role):
+    """Best wrong-finger variant file for (edition, theme slug, role) or None."""
+    base = ROOT / "sources" / "extras" / "meme" / edition / role
+    if not base.exists():
+        return None
+    if slug.startswith("mono-black"):
+        colorway = "mono-black"
+    elif slug.startswith("mono-"):
+        colorway = "mono"
+    elif slug.startswith("black"):
+        colorway = "black"
+    else:
+        colorway = "default"
+    if role == "hand":
+        if slug == "default-left":
+            candidates = ["hand-wrong-finger-left", "hand-wrong-finger"]
+        elif colorway in ("black", "mono-black"):
+            candidates = ["hand-wrong-finger-black", "hand-wrong-finger"]
+        else:
+            candidates = ["hand-wrong-finger"]
+    else:
+        candidates = [f"{role}-wrong-finger-{colorway}"]
+        if slug == "default-left":
+            candidates.insert(0, f"{role}-wrong-finger-{colorway}-left")
+    for cand in candidates:
+        for ext in (".cur", ".ani"):
+            f = base / f"{cand}{ext}"
+            if f.exists():
+                return f
+    return None
+
+
+def build_meme_pack_linux(tf, edition, version):
+    """Standalone daily-drivable meme pack: complete themes with the
+    wrong-finger hand/pin/person already swapped in (strokeless excluded —
+    no meme artwork exists for it), plus the replacement extras."""
+    flavor = FLAVORS[edition]
+    src_dir = ROOT / "sources" / flavor["src"]
+    add_file_to_tar(tf, "install.sh", (ROOT / "tools" / "install.sh").read_bytes(), 0o755)
+    add_file_to_tar(tf, "uninstall.sh", (ROOT / "tools" / "uninstall.sh").read_bytes(), 0o755)
+    catalog_lines = []
+    meme_src = ROOT / "sources" / "extras" / "meme" / edition
+    for role_dir in sorted(q for q in meme_src.iterdir() if q.is_dir()):
+        variants = sorted(q.stem for q in role_dir.glob("*") if q.suffix.lower() in (".cur", ".ani"))
+        if variants:
+            catalog_lines.append(f"{role_dir.name}: " + ", ".join(variants))
+    readme = (
+        f"Posy's Cursor — {edition.capitalize()} Meme Extras (opt-in) ({version})\n"
+        "Complete, standalone themes with wrong-finger hand/pin/person\n"
+        "already swapped in — install like any theme (./install.sh <theme>).\n"
+        "Strokeless is not included (no strokeless meme artwork exists).\n"
+        "The extras/ folders are the same variants as replacements for\n"
+        "an existing installed theme: ./install.sh --extra <role>/<variant>\n"
+        "NOTE: opt-in novelty pack, intentionally not part of main extras.\n\n"
+        "Catalog (names encode handedness+colorway):\n" + "\n".join(catalog_lines) + "\n"
+    ).encode()
+    add_file_to_tar(tf, "README.txt", readme)
+    for slug in flavor["themes"]:
+        if slug == "strokeless":
+            continue
+        dir_name, _disp, files, links, _idx = build_theme(src_dir, slug, f"{edition}-meme", flavor)
+        for role in ("hand", "pin", "person"):
+            vp = meme_variant_path(edition, slug, role)
+            if vp is not None:
+                canonical = ROLE_LINUX[role][0]
+                files[canonical] = write_xcursor(legacy_images(vp, role))
+        display = f"Posy's Cursor {edition.capitalize()} Meme — {THEMES[slug][0]}"
+        idx = f"[Icon Theme]\nName={display}\nInherits=Adwaita\n".encode()
+        add_theme_to_tar(tf, "", dir_name, files, links, idx)
+    for path in sorted(meme_src.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in (".cur", ".ani"):
+            continue
+        role, variant = path.parent.name, path.stem
+        if role not in ROLE_LINUX:
+            continue
+        canonical, aliases = ROLE_LINUX[role]
+        add_file_to_tar(tf, f"extras/{role}/{variant}/{canonical}", write_xcursor(legacy_images(path, role)))
+        for alias in aliases:
+            ti = tarfile.TarInfo(f"extras/{role}/{variant}/{alias}")
+            ti.type = tarfile.SYMTYPE
+            ti.linkname = canonical
+            ti.mode = 0o777
+            tf.addfile(ti)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
@@ -458,15 +543,7 @@ def main():
             "part of the main extras packs.\n"
         )
         with tarfile.open(marc, "w:xz") as tf:
-            build_extras_pack(
-                tf,
-                edition,
-                edition,
-                version,
-                src=ROOT / "sources" / "extras" / "meme" / edition,
-                title=f"{edition.capitalize()} Meme Extras (opt-in)",
-                note=note,
-            )
+            build_meme_pack_linux(tf, edition, version)
         built.append(marc)
         print("built", marc.name)
     print(f"linux archives: {len(built)}")

@@ -1,10 +1,10 @@
-<img alt="Posy's Cursor Upgraded by ash" src="./docs/showcase/banner.png" width="100%">
+<img alt="Posy's Cursor Upgraded by ashik" src="./docs/showcase/banner.png" width="100%">
 
-# Posy's Cursors — Ultimate Edition
+# Posy's Cursors — Upgraded Edition
 
 Hand-drawn cursors by **Posy (Michiel de Boer)**, kept complete:
 **Original** (Posy v1.5) → **Improved** (wrinkdater, rebased on v1.5) →
-**Upgraded** (ash, built on Improved) — with a **universal DPI ladder** so
+**Upgraded** (ashik, built on Improved) — with a **universal DPI ladder** so
 every theme stays crisp at any screen resolution and cursor size,
 on Linux and Windows.
 

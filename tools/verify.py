@@ -78,7 +78,7 @@ def check_windows_archive(path, flavor_name):
     flavor = B.FLAVORS.get(flavor_name) if flavor_name else None
     with zipfile.ZipFile(path) as zf:
         names = zf.namelist()
-        if "extras" in path.name or "meme" in path.name:
+        if "extras" in path.name and "meme" not in path.name:
             if not any(n.endswith("_manual install info.txt") for n in names):
                 errors.append("manual install info missing")
             if not any(n.lower().endswith((".cur", ".ani")) for n in names):
@@ -153,6 +153,10 @@ def check_archive(path, flavor_name):
                 # derive slug from dir name suffix
                 s = tdir
                 for pre in (
+                    "posy-original-meme-",
+                    "posy-improved-meme-",
+                    "posy-upgraded-meme-",
+                    "posy-upgraded-universal-",
                     "posy-original-universal-",
                     "posy-improved-universal-",
                     "posy-original-",
@@ -167,8 +171,10 @@ def check_archive(path, flavor_name):
                     # Upstream Original schemes (except Default Left) ship
                     # no pin/person artwork; Improved integrates them.
                     if (
-                        flavor_name
-                        and flavor_name.startswith("original")
+                        (
+                            (flavor_name and flavor_name.startswith("original"))
+                            or tdir.startswith("posy-original-")
+                        )
                         and s != "default-left"
                         and role in ("pin", "person")
                     ):

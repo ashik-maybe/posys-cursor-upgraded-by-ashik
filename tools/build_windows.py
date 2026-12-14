@@ -165,7 +165,7 @@ def info_text(edition, flavor_name, slug):
         "original-universal": "Posy's original v1.5 artwork, rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
         "improved": "wrinkdater's Improved lineage rebased onto Posy v1.5 (corrected hotspots/colors, tail-less pointers, pin/person roles).",
         "improved-universal": "wrinkdater's Improved lineage on Posy v1.5, rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
-        "upgraded": "ash's Upgraded edition: Improved lineage plus updated Left beam/precise and a completed Strokeless set (derived pin/person).",
+        "upgraded": "ashik's Upgraded edition: Improved lineage plus updated Left beam/precise and a completed Strokeless set (derived pin/person).",
         "upgraded-universal": "Upgraded edition rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
     }[flavor_name]
     return (
@@ -307,6 +307,31 @@ def build_windows(out_dir, flavors=None):
         print("built", arc.name)
         marc = out / f"posys-{edition}-meme-extras-windows-{version}.zip"
         with zipfile.ZipFile(marc, "w", zipfile.ZIP_DEFLATED) as zf:
+            # Standalone daily-drivable themes: complete scheme folders with
+            # wrong-finger hand/pin/person swapped in (strokeless excluded).
+            _names_table = (
+                WN.ORIGINAL_NAMES
+                if edition == "original"
+                else WN.UPGRADED_NAMES
+                if edition == "upgraded"
+                else WN.IMPROVED_NAMES
+            )
+            for _slug in B.FLAVORS[edition]["themes"]:
+                if _slug == "strokeless":
+                    continue
+                _folder, _files = assemble_theme(edition, _slug, edition, False)
+                _names = _names_table[_slug]
+                for _role in ("hand", "pin", "person"):
+                    _vp = B.meme_variant_path(edition, _slug, _role)
+                    if _vp is not None and _role in _names:
+                        _files[_names[_role]] = _vp.read_bytes()
+                _inf = _files["_install.inf"].decode("cp1252")
+                _inf = re.sub(r'(SCHEME_NAME\s*=\s*")[^"]*(")',
+                              lambda m: m.group(1) + m.group(0).split('"')[1] + " Meme" + m.group(2), _inf)
+                _inf = re.sub(r'(CUR_DIR\s*=\s*")[^"]*(")',
+                              lambda m: m.group(1) + m.group(0).split('"')[1] + " Meme" + m.group(2), _inf)
+                _files["_install.inf"] = _inf.encode("cp1252")
+                add_folder_to_zip(zf, _folder + " Meme", _files)
             for arcname, data in extras_files(
                 ROOT / "sources" / "extras" / "meme" / edition
             ):

@@ -14,11 +14,11 @@ def _upgraded_schemes():
     out = {}
     for slug, sch in IMPROVED_SCHEMES.items():
         out[slug] = dict(
-            CUR_DIR=sch["CUR_DIR"].replace("Improved by wrinkdater", "Upgraded by ash"),
-            SCHEME_NAME=sch["SCHEME_NAME"].replace("Improved by wrinkdater", "Upgraded by ash").replace("Strokeless Improved", "Strokeless Upgraded by ash"),
+            CUR_DIR=sch["CUR_DIR"].replace("Improved by wrinkdater", "Upgraded by ashik"),
+            SCHEME_NAME=sch["SCHEME_NAME"].replace("Improved by wrinkdater", "Upgraded by ashik").replace("Strokeless Improved", "Strokeless Upgraded by ashik"),
         )
     return out
 
 
-UPGRADED_NAMES = IMPROVED_NAMES  # same wrinkdater filenames; ash edition reuses them
+UPGRADED_NAMES = IMPROVED_NAMES  # same wrinkdater filenames; ashik edition reuses them
 UPGRADED_SCHEMES = _upgraded_schemes()

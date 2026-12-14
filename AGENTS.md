@@ -10,7 +10,7 @@ Complete Posy cursor collection (Posy / Michiel de Boer) in three tiers:
 - **Original** — upstream v1.5 artwork, untouched.
 - **Improved** — wrinkdater's improvements (hotspots, colors, tail-less
   pointers, pin/person roles, extra schemes) rebased onto v1.5.
-- **Upgraded** — Improved + ash's documented fixes (current Left beam/precise,
+- **Upgraded** — Improved + ashik's documented fixes (current Left beam/precise,
   completed Strokeless set, left-handed meme variants).
 
 All tiers ship for **Linux** (`.tar.xz`, Xcursor) and **Windows**
@@ -23,7 +23,7 @@ Always credit Posy, wrinkdater, Neil Munck (Left), Jens-3302 (Unintrusive beam).
 1. `sources/` is the only hand-edited artwork. `dist/` is generated — never edit it or archives.
 2. Tiers never cross-contaminate: Original = Posy's pixels/hotspots untouched;
    Improved = v1.5 + wrinkdater changes only (`MERGE.md`); Upgraded = Improved
-   + ash changes, each recorded in `MERGE.md`.
+   + ashik changes, each recorded in `MERGE.md`.
 3. Never silently delete a displaced variant — extras preserve prior work.
 4. No merging to `main`, no tags, without the maintainer's explicit approval.
 5. Atomic commits (one concern each); verify before committing; clean tree at handoff.
@@ -34,7 +34,7 @@ Always credit Posy, wrinkdater, Neil Munck (Left), Jens-3302 (Unintrusive beam).
 ```
 sources/original/<theme>/<role>.cur|.ani       10 themes, upstream v1.5 (+ verbatim _install.inf)
 sources/improved/<theme>/<role>.cur|.ani       11 themes, merged lineage
-sources/upgraded/<theme>/<role>.cur|.ani       11 themes, Improved + ash fixes
+sources/upgraded/<theme>/<role>.cur|.ani       11 themes, Improved + ashik fixes
 sources/extras/{original,improved,upgraded}/<role>/<variant>.*
 sources/extras/meme/<edition>/<role>/...       opt-in wrong-finger novelties (per-edition packs)
 tools/build.py           Linux flavors -> dist/*.tar.xz
