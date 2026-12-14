@@ -96,7 +96,7 @@ HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 3
 
 | Task | Touch |
 |---|---|
-| New theme | `sources/<edition>/<slug>/` + `build.py:THEMES,FLAVORS` + `windows_names.py` |
+| New theme | `sources/<edition>/<slug>/` + `build.py:THEMES,FLAVORS` + `windows_names.py` + inf template (Original) — see Recipes |
 | New cursor role | `build.py:ROLE_LINUX` + every theme's sources + verify exceptions |
 | Linux name/alias change | `build.py:ROLE_LINUX` only |
 | Windows filename/scheme change | `tools/windows_names.py` (+ inf template if Original) |
@@ -106,6 +106,44 @@ HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 3
 | Meme/wrong-finger content | `sources/extras/meme/...` only — never main extras packs |
 | Preview images / banner | `tools/make_showcase.py`, `tools/make_banner.py` |
 | Release automation | `.github/workflows/release.yml`, `Containerfile` |
+
+## End-to-end recipes
+
+**Add a theme:** ① create `sources/<edition>/<slug>/<role>.cur|.ani` for every role it ships
+② register slug in `build.py:THEMES` + add to each relevant `FLAVORS[].themes`
+③ add `windows_names.py` entries (filenames per edition; Original also needs a committed
+`_install.inf` template in its source dir) ④ run `make_showcase.py`, add README rows
+⑤ full build + verify.
+
+**Add a role:** ① add source file to every theme that ships it ② `build.py:ROLE_LINUX`
+(canonical + aliases) ③ `build_windows.SCHEME_ORDER` + `COPY_ORDER` + `windows_names` per theme
+④ `make_showcase.ROLE_ORDER` ⑤ verify exceptions if some themes legitimately lack it ⑥ rebuild + verify.
+
+**Add an extra:** place file at `sources/extras/<edition>/<role>/<variant>.cur|.ani`
+(role dir name MUST be a canonical role — packers skip anything else silently);
+meme content goes to `sources/extras/meme/<edition>/<role>/` instead. Rebuild + verify.
+
+**Change artwork:** edit only the owning edition's source file. If the change
+crosses editions, record it in `MERGE.md` first. Rebuild + verify; displaced
+old versions go to extras, never vanish.
+
+**Bump version / release:** versions live in `build.py:FLAVORS` (Original `v1.5.0`,
+Improved `v2.0.0`) — update those, every README release URL, and `CHANGELOG.md`
+together, then follow the Release checklist below.
+
+**Generated text files** (infs, info texts, pack READMEs) must carry attribution
+headers crediting Posy and, for Improved, wrinkdater — see existing files as templates.
+
+## Troubleshooting
+
+| Symptom | Likely cause → fix |
+|---|---|
+| `ModuleNotFoundError: PIL` | not running under uv → `uv run --with pillow python ...` |
+| verify: missing canonical role | theme legitimately lacks it (see Known exceptions) or source file missing/misnamed — check role stem spelling |
+| verify: inf references missing file | `windows_names.py` filename ≠ assembled filename for that flavor |
+| build warns `missing source theme` | slug registered in FLAVORS but no `sources/<edition>/<slug>/` dir (or vice versa) |
+| extra not in archive | file not under `sources/extras/<edition>/<canonical-role>/` (packers skip silently) |
+| install.sh: theme not found | run it from the extracted archive root; theme must sit beside the script |
 
 ## Format & pipeline facts (hard-won)
 
@@ -144,6 +182,7 @@ HOME=/tmp/fakehome sh /tmp/x/install.sh posy-improved-universal-default --size 3
 2. Maintainer approval → `git tag v2.0.0`.
 3. Workflow builds the container and uploads `dist/*.tar.xz` + `dist/*.zip`.
 4. Release notes group assets by edition/flavor, with the Windows structural-verification caveat.
+5. Refresh GitHub repo metadata if anything changed: `gh repo edit` description/homepage/topics.
 
 ## Working agreements
 
