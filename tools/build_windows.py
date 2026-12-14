@@ -165,6 +165,8 @@ def info_text(edition, flavor_name, slug):
         "original-universal": "Posy's original v1.5 artwork, rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
         "improved": "wrinkdater's Improved lineage rebased onto Posy v1.5 (corrected hotspots/colors, tail-less pointers, pin/person roles).",
         "improved-universal": "wrinkdater's Improved lineage on Posy v1.5, rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
+        "upgraded": "ash's Upgraded edition: Improved lineage plus updated Left beam/precise and a completed Strokeless set (derived pin/person).",
+        "upgraded-universal": "Upgraded edition rebuilt with a universal DPI ladder (16-256px) for any screen resolution.",
     }[flavor_name]
     return (
         f"Posy's Cursor — {display} ({edition})\r\n"
@@ -181,7 +183,13 @@ def info_text(edition, flavor_name, slug):
 
 def assemble_theme(edition, slug, flavor_name, universal):
     src_dir = ROOT / "sources" / edition / slug
-    names = (WN.ORIGINAL_NAMES if edition == "original" else WN.UPGRADED_NAMES if edition == "upgraded" else WN.IMPROVED_NAMES)[slug]
+    names = (
+        WN.ORIGINAL_NAMES
+        if edition == "original"
+        else WN.UPGRADED_NAMES
+        if edition == "upgraded"
+        else WN.IMPROVED_NAMES
+    )[slug]
     files = {}
     for role, fname in sorted(names.items()):
         src = None
@@ -278,7 +286,11 @@ def build_windows(out_dir, flavors=None):
                 add_folder_to_zip(zf, folder, files)
             built.append(arc)
     # extras packs (windows)
-    for edition, version in (("original", "v1.5.0"), ("improved", "v2.0.0")):
+    for edition, version in (
+        ("original", "v1.5.0"),
+        ("improved", "v2.0.0"),
+        ("upgraded", "v2.1.0"),
+    ):
         base_flavor = edition
         if (
             flavors
