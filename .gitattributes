@@ -1,0 +1,9 @@
+# Cursor binaries: never merge/text-convert
+*.cur binary
+*.ani binary
+*.tar.xz binary
+sources/**/*.cur binary
+sources/**/*.ani binary
+# Linux symlinks must survive checkout/clone
+*           text=auto eol=lf
+*.sh        text eol=lf

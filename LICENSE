@@ -1,0 +1,26 @@
+Posy's Cursors — licensing and attribution
+==========================================
+
+License: CC BY-NC 4.0 (Attribution-NonCommercial)
+https://creativecommons.org/licenses/by-nc/4.0/deed.en
+Free to use, change and distribute for non-commercial use.
+
+Original design and artwork: Posy (Michiel de Boer)
+  http://www.michieldb.nl/other/cursors/
+  Upstream release v1.5 (2026-10-06) is the base artwork for every
+  edition in this repository.
+
+"Improved" lineage: wrinkdater
+  Improved hotspots, integrated pin/person scheme roles, outline-style
+  recolors, tail removal, additional schemes and extras, merged on top
+  of upstream v1.5. See CHANGELOG.md and MERGE.md.
+
+Left-handed scheme: mirrored version by Neil Munck.
+
+Unintrusive beam cursor: by Jens-3302.
+
+Linux ports, universal DPI ladder and release packaging: this
+repository's maintainers (see CHANGELOG.md).
+
+The upstream author's statement applies to all editions:
+"I am not responsible if anything happens to software or hardware."

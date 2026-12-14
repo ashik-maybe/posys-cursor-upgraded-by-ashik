@@ -1,0 +1,12 @@
+.git
+.github
+dist
+__pycache__
+*.py[cod]
+.venv
+venv
+*.zip
+*.ai
+linux
+windows
+Showcase Images
