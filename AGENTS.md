@@ -60,7 +60,7 @@ Containerfile            python:3.12-slim + uv, ENTRYPOINT tools/build.py
 - Archives: `posys-<flavor>-<platform>[-<theme>]-<version>.tar.xz|.zip`;
   extras `posys-<edition>-extras-<platform>-<version>.*`;
   meme `posys-<edition>-meme-extras-<platform>-<version>.*`
-- Versions: Original `v1.5.0` · Improved `v2.0.0` · Upgraded `v2.1.0`; one tag `v2.1.0`
+- Versions: Original `v1.5.0` · Improved `v2.0.0` · Upgraded `v2.1.0`; one release tag = the highest edition version (currently `v2.1.0`). Archive count is derived (`verify.expected_archives()` from FLAVORS) — never hand-count; update literals here when it changes
 - Slugs: lowercase-hyphen. Source `<role>.cur/.ani` filenames are permanent; Windows display names live only in `windows_names.py`.
 
 ## Flavors (6) — every theme in every flavor of its edition
@@ -85,9 +85,13 @@ uv run --with pillow python tools/make_banner.py    # README banner
 podman build -f Containerfile -t posys-cursors .
 ```
 
-Install smoke test: unpack an archive to a temp dir, run
-`HOME=/tmp/fakehome sh ./install.sh <theme> --size 32` (scripted) or via a pty
-(interactive), then `uninstall.sh --theme <name>` and confirm removal + Xresources cleanup.
+Install: scripted `install.sh <theme> [--size N] [--extra <role>/<variant>]`;
+interactive (TTY, or `--interactive`) prompts theme → size → desktop-integration
+Y/n → optional extra. Uninstall: `uninstall.sh [--theme <name> | --all]`
+(interactive picker by default; confirms before deleting; resets DE to
+Adwaita and strips Xcursor lines when the active theme is removed).
+Smoke test: unpack an archive to a temp dir, run with a fake `HOME`, verify
+install + uninstall leave no trace.
 
 ## Task routing
 
@@ -109,7 +113,7 @@ Install smoke test: unpack an archive to a temp dir, run
 **Add a theme:** ① sources for every shipped role (slug = lowercase-hyphen)
 ② register in `THEMES` + every flavor of its edition (Universal too, buckets included)
 ③ `windows_names.py` (+ upstream `_install.inf` verbatim for Original, extracted from Posy's zip)
-④ legitimately-missing roles → `build.py:MISSING_OK[slug]`
+④ legitimately-missing roles → add `build.py:MISSING_OK[slug] = {"pin", "person"}` (Original themes also auto-exempt via verify's original-prefix rule)
 ⑤ showcase + README rows ⑥ full build + verify.
 
 **Add a role:** ① source files ② `ROLE_LINUX` ③ `SCHEME_ORDER/COPY_ORDER` + `windows_names`
