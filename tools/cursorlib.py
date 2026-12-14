@@ -143,8 +143,18 @@ def _encode_dib32(im):
     return header + bytes(xor) + bytes(andmask)
 
 
-def write_cur(frames):
-    """frames: list of (Pillow RGBA image, hotspot (x,y)). Sizes from images."""
+def _encode_png(im):
+    buf = io.BytesIO()
+    im.convert("RGBA").save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def write_cur(frames, png_threshold=192):
+    """frames: list of (Pillow RGBA image, hotspot (x,y)). Sizes from images.
+
+    Sizes >= png_threshold are PNG-compressed (Vista+); smaller stay BMP-DIB
+    for maximum (XP-era) compatibility, matching upstream file conventions.
+    """
     count = len(frames)
     header = struct.pack("<HHH", 0, 2, count)
     entries = b""
@@ -152,7 +162,7 @@ def write_cur(frames):
     offset = 6 + count * 16
     for im, hot in frames:
         w, h = im.size
-        dib = _encode_dib32(im)
+        dib = _encode_png(im) if w >= png_threshold else _encode_dib32(im)
         entries += struct.pack(
             "<BBBBHHII", w % 256, h % 256, 0, 0, hot[0], hot[1], len(dib), offset
         )

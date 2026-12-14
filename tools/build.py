@@ -325,10 +325,21 @@ def main():
     ap.add_argument(
         "--linux-only",
         action="store_true",
-        help="accepted; Windows builds are a later phase",
+        help="build Linux archives only (default builds Linux + Windows)",
+    )
+    ap.add_argument(
+        "--windows-only",
+        action="store_true",
+        help="build Windows archives only",
     )
     ap.add_argument("--flavors", default="", help="comma list to build subset")
     args = ap.parse_args()
+    flavor_filter = [f for f in args.flavors.split(",") if f] or None
+    if args.windows_only:
+        import build_windows
+
+        build_windows.build_windows(args.out, flavor_filter)
+        return
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     install_sh = (ROOT / "tools" / "install.sh").read_bytes()
@@ -396,6 +407,11 @@ def main():
             )
         built.append(arc)
         print("built", arc.name)
+    print(f"linux archives: {len(built)}")
+    if not args.linux_only:
+        import build_windows
+
+        built += build_windows.build_windows(args.out, flavor_filter)
     print(f"total archives: {len(built)}")
 
 
